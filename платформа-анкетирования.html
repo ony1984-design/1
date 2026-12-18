@@ -1,0 +1,4239 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Научно-исследовательская платформа</title>
+<style>
+/* Научно-исследовательская платформа — адаптивные стили */
+:root {
+  --primary: #1a4b8c;
+  --primary-dark: #12365f;
+  --accent: #2f6fb8;
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --text: #1c2430;
+  --muted: #5c6b80;
+  --border: #d7deea;
+  --ok: #1e7d46;
+  --err: #b3261e;
+  --warn: #9a6700;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  font-size: 16.5px;
+}
+a { color: var(--accent); }
+h1, h2, h3 { line-height: 1.3; }
+.container { max-width: 980px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 28px) 60px; }
+.container-wide { max-width: 1180px; margin: 0 auto; padding: 0 clamp(12px, 3vw, 28px) 60px; }
+.topbar {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  color: #fff;
+  padding: 18px 0;
+  box-shadow: 0 2px 10px rgba(18, 54, 95, .25);
+}
+.topbar .container, .topbar .container-wide { padding-bottom: 0; }
+.topbar-inner { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.topbar .brand { font-weight: 700; font-size: clamp(1.02rem, 2.6vw, 1.25rem); letter-spacing: .3px; margin: 0; }
+.topbar .who { margin-left: auto; color: #cfe0f5; font-size: .88rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: clamp(16px, 3vw, 26px);
+  margin-top: 18px;
+  box-shadow: 0 1px 3px rgba(28, 36, 48, .05);
+}
+.card h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.card h3 { font-size: 1.02rem; }
+.muted { color: var(--muted); }
+.small { font-size: .87rem; }
+.center { text-align: center; }
+label.field { display: block; margin: 14px 0; }
+label.field > span { display: block; font-weight: 600; margin-bottom: 6px; font-size: .95rem; }
+input[type=text], input[type=password], input[type=number], input[type=url], textarea, select {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  background: #fff;
+  color: var(--text);
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(47, 111, 184, .15); }
+textarea { min-height: 110px; resize: vertical; }
+.btn {
+  display: inline-block;
+  border: 1.5px solid var(--primary);
+  background: #fff;
+  color: var(--primary);
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: .15s;
+  min-height: 46px;
+}
+.btn:hover { background: #eef4fb; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: #fff; }
+.btn-primary:hover { background: var(--primary-dark); }
+.btn-danger { border-color: var(--err); color: var(--err); }
+.btn-danger:hover { background: #fdecea; }
+.btn-ghost { border-color: var(--border); color: var(--muted); }
+.btn-sm { padding: 7px 12px; min-height: 36px; font-size: .88rem; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.btn-row .spacer { margin-left: auto; }
+.hero-title { font-size: clamp(1.5rem, 4.5vw, 2.1rem); text-align: center; margin: 26px 0 6px; }
+.hero-sub { text-align: center; color: var(--muted); max-width: 720px; margin: 0 auto; }
+.info-block { border-left: 4px solid var(--accent); padding: 10px 16px; margin: 14px 0; background: #f0f5fc; border-radius: 0 10px 10px 0; }
+.info-block h3 { margin: 0 0 4px; font-size: .98rem; }
+.info-block p { margin: 0; font-size: .93rem; color: var(--muted); }
+.login-card { max-width: 440px; margin: 26px auto 0; }
+.alert { padding: 12px 16px; border-radius: 10px; margin: 12px 0; font-size: .95rem; }
+.alert-err { background: #fdecea; color: var(--err); border: 1px solid #f2c4c0; }
+.alert-ok { background: #e8f5ee; color: var(--ok); border: 1px solid #bfe3cf; }
+.alert-warn { background: #fff7e0; color: var(--warn); border: 1px solid #eedaa0; }
+.progress-wrap { position: sticky; top: 0; z-index: 20; background: var(--bg); padding: 10px 0; }
+.progress-line { height: 10px; background: #e2e8f2; border-radius: 99px; overflow: hidden; }
+.progress-line i { display: block; height: 100%; background: linear-gradient(90deg, var(--accent), var(--primary)); border-radius: 99px; transition: width .25s; }
+.progress-text { font-size: .88rem; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.q-block { margin-top: 22px; padding: 20px clamp(14px, 2.5vw, 24px); background: #fff; border: 1px solid var(--border); border-radius: var(--radius); }
+.q-block.invalid { border-color: var(--err); box-shadow: 0 0 0 3px rgba(179, 38, 30, .12); }
+.q-title { font-weight: 700; font-size: 1.05rem; margin: 0 0 4px; }
+.q-help { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
+.req { color: var(--err); }
+.opt {
+  display: flex; gap: 12px; align-items: flex-start;
+  border: 1.8px solid var(--border); border-radius: 10px;
+  padding: 13px 15px; margin: 9px 0; cursor: pointer;
+  transition: .12s; background: #fff;
+}
+.opt:hover { border-color: var(--accent); background: #f7faff; }
+.opt input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--primary); flex: 0 0 auto; }
+.opt.checked { border-color: var(--primary); background: #eef4fb; font-weight: 600; }
+.opt .opt-text { flex: 1; }
+.scale-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.scale-btn {
+  border: 1.8px solid var(--border); border-radius: 10px; background: #fff;
+  min-width: 58px; padding: 12px 10px; font-size: 1.05rem; font-weight: 700;
+  cursor: pointer; text-align: center; font-family: inherit; color: var(--text);
+}
+.scale-btn:hover { border-color: var(--accent); }
+.scale-btn.checked { border-color: var(--primary); background: var(--primary); color: #fff; }
+.scale-ends { display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; margin-top: 7px; gap: 10px; }
+.rank-item {
+  display: flex; align-items: center; gap: 12px; border: 1.8px solid var(--border);
+  border-radius: 10px; padding: 11px 14px; margin: 8px 0; background: #fff;
+}
+.rank-item .pos { font-weight: 800; font-size: 1.1rem; color: var(--primary); min-width: 34px; }
+.rank-item .rk-text { flex: 1; }
+.rank-item .rk-btns { display: flex; gap: 6px; }
+.rk-btn { width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--border); background: #fff; font-size: 1rem; cursor: pointer; color: var(--text); }
+.rk-btn:hover { border-color: var(--accent); background: #f7faff; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--border); border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; background: #fff; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: #f0f4fa; font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+.matrix-cell input { width: 19px; height: 19px; accent-color: var(--primary); }
+.matrix-cell { text-align: center; white-space: nowrap; }
+tr.hl td { background: #eef4fb; font-weight: 600; }
+.nav-row { display: flex; gap: 12px; margin-top: 26px; flex-wrap: wrap; }
+.nav-row .spacer { margin-left: auto; }
+.chart-card { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin: 14px 0; background: #fff; }
+.chart-card .chart-head { display: flex; align-items: flex-start; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.chart-card .chart-head h4 { margin: 0; font-size: .98rem; flex: 1 1 260px; }
+.chart-svg { width: 100%; height: auto; display: block; }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; font-size: .84rem; color: var(--muted); margin-top: 6px; }
+.legend .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.admin-layout { display: flex; gap: 22px; align-items: flex-start; margin-top: 18px; }
+.admin-side {
+  flex: 0 0 240px; background: var(--primary-dark); border-radius: var(--radius);
+  padding: 14px; position: sticky; top: 14px;
+}
+.admin-side a {
+  display: block; color: #cfe0f5; text-decoration: none; padding: 11px 14px;
+  border-radius: 9px; font-size: .95rem; margin: 2px 0;
+}
+.admin-side a:hover { background: rgba(255, 255, 255, .09); color: #fff; }
+.admin-side a.active { background: var(--primary); color: #fff; font-weight: 700; }
+.admin-main { flex: 1; min-width: 0; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 14px; }
+.stat-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius); padding: 16px 18px; }
+.stat-card .val { font-size: 1.9rem; font-weight: 800; color: var(--primary); }
+.stat-card .lbl { color: var(--muted); font-size: .88rem; }
+.filters { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; margin: 14px 0; }
+.filters label { margin: 0; }
+.filters .f-item { min-width: 200px; flex: 1 1 200px; }
+.q-editor { border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin: 14px 0; background: #fff; }
+.q-editor .qe-head { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 10px; }
+.qe-num { font-weight: 800; color: var(--primary); }
+.opt-edit { display: flex; gap: 8px; margin: 6px 0; align-items: center; }
+.opt-edit input { flex: 1; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; }
+.tag { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .78rem; font-weight: 700; }
+.tag-draft { background: #fff3d6; color: #9a6700; }
+.tag-active { background: #e8f5ee; color: var(--ok); }
+.tag-closed { background: #ececec; color: #555; }
+.tag-test { background: #fdecea; color: var(--err); }
+.answer-view { background: #f7f9fd; border: 1px solid var(--border); border-radius: 10px; padding: 12px 16px; margin-top: 8px; font-size: .93rem; }
+.answer-view b { color: var(--primary); }
+.backdrop {
+  position: fixed; inset: 0; background: rgba(18, 34, 60, .55);
+  display: flex; align-items: center; justify-content: center; z-index: 100; padding: 16px;
+}
+.modal { background: #fff; border-radius: 14px; padding: 24px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; }
+.modal h3 { margin: 0 0 10px; }
+#toast-root { position: fixed; right: 16px; bottom: 16px; z-index: 200; display: flex; flex-direction: column; gap: 8px; max-width: 92vw; }
+.toast { background: #233047; color: #fff; padding: 12px 18px; border-radius: 10px; font-size: .93rem; box-shadow: 0 4px 18px rgba(0,0,0,.25); animation: fadein .2s; }
+.toast.err { background: var(--err); }
+.toast.ok { background: var(--ok); }
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; } }
+.footer-note { text-align: center; color: var(--muted); font-size: .84rem; padding: 30px 16px; }
+@media (max-width: 860px) {
+  .admin-layout { flex-direction: column; align-items: stretch; }
+  .admin-side { position: static; flex: 1 1 auto; display: flex; overflow-x: auto; gap: 2px; padding: 8px; }
+  .admin-side a { white-space: nowrap; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .btn { width: 100%; }
+  .btn-sm { width: auto; }
+  .nav-row .btn { width: auto; flex: 1 1 45%; }
+  .btn-row .btn { flex: 1 1 100%; }
+  .stat-card .val { font-size: 1.5rem; }
+  .rk-btn { width: 44px; height: 44px; }
+  .opt { padding: 15px; }
+  .topbar .who { margin-left: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="modal-root"></div>
+<div id="toast-root"></div>
+<script>
+'use strict';
+/* =====================================================================
+   НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ ПЛАТФОРМА — автономная версия в одном файле.
+   Часть A: локальный «сервер» (БД в localStorage, авторизация, статистика,
+            валидация, экспорт) — те же контракты данных, что в серверной
+            версии платформы.
+   Часть B: интерфейс (респондент, анкеты, панель администратора, диаграммы).
+   Данные хранятся в этом браузере (localStorage); пароли — только в виде
+   хешей SHA-256. Это статическая страница: для централизованного сбора
+   ответов с разных устройств используйте серверную версию платформы.
+   ===================================================================== */
+
+/* ----------------------------- A1. УТИЛИТЫ ----------------------------- */
+
+const app = () => document.getElementById('app');
+
+function esc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function fmtDT(s) {
+  if (!s) return '—';
+  const d = new Date(String(s).replace(' ', 'T'));
+  if (isNaN(d)) return s;
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}`;
+}
+
+function fmtDate(s) {
+  if (!s) return '—';
+  const d = new Date(String(s).replace(' ', 'T'));
+  if (isNaN(d)) return s;
+  const p = n => String(n).padStart(2, '0');
+  return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+}
+
+function toast(msg, cls) {
+  const root = document.getElementById('toast-root');
+  const t = document.createElement('div');
+  t.className = 'toast ' + (cls || '');
+  t.textContent = msg;
+  root.appendChild(t);
+  setTimeout(() => t.remove(), 4200);
+}
+
+function closeModal() {
+  document.getElementById('modal-root').innerHTML = '';
+}
+
+function openModal(html) {
+  const root = document.getElementById('modal-root');
+  root.innerHTML = `<div class="backdrop"><div class="modal">${html}</div></div>`;
+  root.querySelector('.backdrop').addEventListener('click', e => {
+    if (e.target === root.querySelector('.backdrop')) closeModal();
+  });
+  return root.querySelector('.modal');
+}
+
+function detailMsg(err) {
+  if (!err) return 'Ошибка';
+  if (typeof err.detail === 'string') return err.detail;
+  if (err.detail && err.detail.message) return err.detail.message;
+  return 'Ошибка ' + err.status;
+}
+
+/* ------------------- A2. SHA-256 (проверен на эталонных векторах) ------------------- */
+
+function sha256hex(msg) {
+  const rotr = (x, n) => ((x >>> n) | (x << (32 - n))) >>> 0;
+  const K = [
+    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+  ];
+  const bytes = Array.from(new TextEncoder().encode(msg));
+  const bitLen = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) bytes.push(0);
+  const hi = Math.floor(bitLen / 4294967296);
+  const lo = bitLen >>> 0;
+  bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255,
+             (lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+  const H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+             0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  const w = new Array(64);
+  for (let off = 0; off < bytes.length; off += 64) {
+    for (let i = 0; i < 16; i++)
+      w[i] = ((bytes[off + 4 * i] << 24) | (bytes[off + 4 * i + 1] << 16) |
+               (bytes[off + 4 * i + 2] << 8) | bytes[off + 4 * i + 3]) >>> 0;
+    for (let i = 16; i < 64; i++) {
+      const s0 = (rotr(w[i - 15], 7) ^ rotr(w[i - 15], 18) ^ (w[i - 15] >>> 3)) >>> 0;
+      const s1 = (rotr(w[i - 2], 17) ^ rotr(w[i - 2], 19) ^ (w[i - 2] >>> 10)) >>> 0;
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) >>> 0;
+    }
+    let [a, b, c, d, e, f, g, h] = H;
+    for (let i = 0; i < 64; i++) {
+      const S1 = (rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25)) >>> 0;
+      const ch = ((e & f) ^ (~e & g)) >>> 0;
+      const t1 = (h + S1 + ch + K[i] + w[i]) >>> 0;
+      const S0 = (rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22)) >>> 0;
+      const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+      const t2 = (S0 + maj) >>> 0;
+      h = g; g = f; f = e;
+      e = (d + t1) >>> 0;
+      d = c; c = b; b = a;
+      a = (t1 + t2) >>> 0;
+    }
+    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+    H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+    H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+  }
+  return H.map(x => x.toString(16).padStart(8, '0')).join('');
+}
+
+/* ------------------- A3. БАЗА ДАННЫХ (localStorage) ------------------- */
+
+const DB_KEY = 'nirp_db_v1';
+const SESSION_KEY = 'nirp_session';
+const SESSION_TTL_MS = 12 * 3600 * 1000;
+const LOGIN_MAX_FAILS = 5;
+const LOGIN_BLOCK_MS = 15 * 60 * 1000;
+const QUESTION_TYPES = ['single', 'multi', 'open', 'short', 'numeric', 'scale',
+  'yesno', 'rank', 'matrix'];
+
+function nowStr(d) {
+  d = d || new Date();
+  const p = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())} ` +
+         `${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+}
+
+function genToken() {
+  return sha256hex(String(Math.random()) + String(Date.now()) + String((Math.random() * 1e9) | 0)).slice(0, 32);
+}
+
+let DB = null;
+
+function saveDB() {
+  try {
+    localStorage.setItem(DB_KEY, JSON.stringify(DB));
+  } catch (e) {
+    toast('Не удалось сохранить данные (хранилище браузера переполнено?)', 'err');
+  }
+}
+
+function loadDB() {
+  try {
+    DB = JSON.parse(localStorage.getItem(DB_KEY) || 'null');
+  } catch (e) { DB = null; }
+  if (!DB || DB.v !== 1) { DB = seedDB(); saveDB(); }
+  return DB;
+}
+
+function dbAudit(actor, action, details) {
+  DB.audit.push({ ts: nowStr(), actor: actor || '—', action, details: details || '' });
+  if (DB.audit.length > 2000) DB.audit.splice(0, DB.audit.length - 2000);
+}
+
+/* ---- первичное наполнение (те же данные, что в серверной версии) ---- */
+
+const WELCOME_TEXT = (
+  'Уважаемый участник исследования!\n\n' +
+  'Вам предлагается принять участие в научном исследовании, направленном ' +
+  'на изучение исследуемых социальных и профессиональных процессов.\n\n' +
+  'Просим внимательно ознакомиться с вопросами и выбрать ответы, наиболее ' +
+  'полно отражающие Ваше мнение.\n\n' +
+  'Участие в исследовании добровольное. Ответы будут использоваться ' +
+  'в обобщённом виде для научного анализа.');
+const CONSENT_TEXT = (
+  'Я ознакомлен(а) с целями исследования, порядком использования ответов ' +
+  'и добровольно даю согласие на обработку моих ответов в обобщённом виде ' +
+  'в научных целях.');
+const FINAL_TEXT = 'Благодарим за участие в исследовании! Ваши ответы сохранены.';
+
+function blankDefinition() {
+  return {
+    welcome: WELCOME_TEXT, consent: CONSENT_TEXT, final_text: FINAL_TEXT,
+    ask_group: false, group_hint: 'Введите код группы, выданный исследователем',
+    ask_code: false, code_hint: 'Анонимный код участника (если вы его получили)',
+    questions: []
+  };
+}
+
+const LIKERT5 = { min: 1, max: 5, labels: {
+  1: 'Совершенно не согласен', 2: 'Скорее не согласен', 3: 'Отчасти согласен',
+  4: 'Скорее согласен', 5: 'Полностью согласен' } };
+
+function demoQuestions() {
+  return [
+    { id: 'q1', type: 'single', required: true, indicator: 'Актуальность цифровизации',
+      title: 'Как Вы оцениваете актуальность применения цифровых технологий в образовательном процессе?',
+      help: 'Выберите один вариант ответа.',
+      options: [
+        { code: 'o1', text: 'Совершенно не актуально' }, { code: 'o2', text: 'Скорее не актуально' },
+        { code: 'o3', text: 'Затрудняюсь ответить' }, { code: 'o4', text: 'Скорее актуально' },
+        { code: 'o5', text: 'Полностью актуально' }] },
+    { id: 'q2', type: 'multi', required: false, indicator: 'Профессиональное развитие',
+      title: 'Какие формы повышения квалификации Вы использовали за последние три года?',
+      help: 'Выберите все подходящие варианты.',
+      options: [
+        { code: 'o1', text: 'Курсы повышения квалификации' }, { code: 'o2', text: 'Вебинары и онлайн-курсы' },
+        { code: 'o3', text: 'Самообразование' }, { code: 'o4', text: 'Научные конференции' },
+        { code: 'o5', text: 'Методические семинары' }] },
+    { id: 'q3', type: 'yesno', required: true, indicator: 'Отношение к наставничеству',
+      title: 'Считаете ли Вы необходимым внедрение наставничества в профессиональной деятельности?',
+      help: '' },
+    { id: 'q4', type: 'scale', required: true, indicator: 'Отношение к цифровизации',
+      title: 'В какой степени Вы согласны с утверждением: «Современные цифровые средства повышают мотивацию обучающихся»?',
+      help: '1 — совершенно не согласен, 5 — полностью согласен.',
+      scale: JSON.parse(JSON.stringify(LIKERT5)) },
+    { id: 'q5', type: 'numeric', required: true, indicator: 'Опыт работы',
+      title: 'Ваш педагогический стаж (полных лет)',
+      help: 'Укажите число от 0 до 50.',
+      numeric: { min: 0, max: 50, unit: 'лет' } },
+    { id: 'q6', type: 'open', required: false, indicator: 'Барьеры внедрения',
+      title: 'Какие трудности, на Ваш взгляд, возникают при внедрении новых образовательных технологий?',
+      help: 'Ответьте свободно, в произвольной форме (необязательно).' },
+    { id: 'q7', type: 'short', required: false, indicator: 'Категория респондентов',
+      title: 'Укажите Вашу должность (кратко)',
+      help: 'Например: преподаватель (необязательно).' },
+    { id: 'q8', type: 'rank', required: true, indicator: 'Факторы качества',
+      title: 'Проранжируйте факторы по степени их влияния на качество образовательного процесса (1 — наиболее значимый).',
+      help: 'Расставьте все факторы по местам.',
+      options: [
+        { code: 'o1', text: 'Квалификация преподавателей' }, { code: 'o2', text: 'Материально-техническая база' },
+        { code: 'o3', text: 'Мотивация обучающихся' }, { code: 'o4', text: 'Организация учебного процесса' }] },
+    { id: 'q9', type: 'matrix', required: true, indicator: 'Оценка условий',
+      title: 'Оцените степень Вашего согласия со следующими утверждениями.',
+      help: 'Отметьте один ответ в каждой строке.',
+      rows: [
+        { code: 'r1', text: 'Материально-техническая база соответствует современным требованиям' },
+        { code: 'r2', text: 'Методическая поддержка преподавателей достаточна' },
+        { code: 'r3', text: 'Система оценки знаний объективна' },
+        { code: 'r4', text: 'Учебная нагрузка распределена рационально' }],
+      scale: JSON.parse(JSON.stringify(LIKERT5)) }
+  ];
+}
+
+/* детерминированный генератор (mulberry32) — тестовые ответы воспроизводимы */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function wpick(rnd, weights) {
+  const total = weights.reduce((s, x) => s + x, 0);
+  let r = rnd() * total;
+  for (let i = 0; i < weights.length; i++) {
+    r -= weights[i];
+    if (r <= 0) return i;
+  }
+  return weights.length - 1;
+}
+
+function triRnd(rnd, a, b, m) {
+  const u = rnd();
+  return Math.round(u < (m - a) / (b - a)
+    ? a + Math.sqrt(u * (b - a) * (m - a))
+    : b - Math.sqrt((1 - u) * (b - a) * (b - m)));
+}
+
+function seedDemoResponses(rnd, survey, versionId, groupIds) {
+  const q1t = ['Совершенно не актуально', 'Скорее не актуально', 'Затрудняюсь ответить',
+    'Скорее актуально', 'Полностью актуально'];
+  const q2t = ['Курсы повышения квалификации', 'Вебинары и онлайн-курсы', 'Самообразование',
+    'Научные конференции', 'Методические семинары'];
+  const q8t = ['Квалификация преподавателей', 'Материально-техническая база',
+    'Мотивация обучающихся', 'Организация учебного процесса'];
+  const q6t = ['Недостаточное современное оборудование', 'Сопротивление части коллектива изменениям',
+    'Нехватка времени на освоение новых технологий', 'Слабая методическая поддержка',
+    'Большая учебная нагрузка'];
+  const q7t = ['доцент', 'старший преподаватель', 'преподаватель', 'курсант',
+    'слушатель', 'начальник курса'];
+
+  for (let i = 0; i < 28; i++) {
+    const isEks = i % 2 === 0;
+    const groupId = isEks ? groupIds.EKS : groupIds.KTR;
+    let created = new Date(Date.now() - 13 * 24 * 3600 * 1000
+      + (rnd() * 11 * 24 * 3600 + rnd() * 15 * 3600) * 1000);
+    if (created > new Date()) created = new Date(Date.now() - (600 + rnd() * 5400) * 1000);
+
+    const k1 = wpick(rnd, isEks ? [0, 1, 2, 6, 5] : [1, 3, 4, 5, 2]);
+    const q2 = rnd() < 0.12 ? [] : [0, 1, 2, 3, 4]
+      .filter(j => rnd() < (isEks ? 0.55 : 0.4))
+      .map(j => ({ code: 'o' + (j + 1), text: q2t[j] }));
+    const yes = rnd() < (isEks ? 0.8 : 0.45);
+    const q4 = 1 + wpick(rnd, isEks ? [0, 1, 2, 6, 6] : [1, 3, 4, 5, 2]);
+    const q5 = triRnd(rnd, 3, 35, isEks ? 12 : 20);
+    const q6 = rnd() < 0.3 ? '' : q6t[Math.floor(rnd() * q6t.length)];
+    const q7 = rnd() < 0.2 ? '' : q7t[Math.floor(rnd() * q7t.length)];
+
+    // ранжирование: порядок по убыванию веса (взвешенное извлечение без возвращения)
+    const w8 = isEks ? { o1: 4, o3: 6, o4: 3, o2: 2 } : { o1: 6, o2: 4, o3: 3, o4: 5 };
+    let pool = Object.entries(w8), order = [];
+    while (pool.length) {
+      const pick = wpick(rnd, pool.map(x => x[1]));
+      order.push(pool[pick][0]);
+      pool.splice(pick, 1);
+    }
+    const q8 = order.map(c => ({ code: c, text: q8t[Number(c.slice(1)) - 1] }));
+    const q9 = {};
+    ['r1', 'r2', 'r3', 'r4'].forEach(() => {
+      q9['r' + (Object.keys(q9).length + 1)] =
+        1 + wpick(rnd, isEks ? [0, 1, 2, 6, 6] : [1, 3, 4, 5, 2]);
+    });
+
+    const answers = {
+      q1: { code: 'o' + (k1 + 1), text: q1t[k1] },
+      q3: yes ? 'yes' : 'no', q4, q5, q8, q9
+    };
+    if (q2.length) answers.q2 = q2;
+    if (q6) answers.q6 = q6;
+    if (q7) answers.q7 = q7;
+
+    survey.responses.push({
+      id: DB.seq.response++,
+      versionId, groupId,
+      code: '', answers, isTest: 1,
+      createdAt: nowStr(created), token: null
+    });
+  }
+}
+
+function seedDB() {
+  const db = {
+    v: 1,
+    settings: {
+      siteTitle: 'НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ ПЛАТФОРМА',
+      siteGoal: 'Анкетирование проводится в рамках докторского диссертационного ' +
+        'исследования, направленного на изучение социальных и профессиональных ' +
+        'процессов. Заполнение анкеты занимает 10–15 минут.',
+      siteVoluntary: 'Участие в исследовании добровольное. Вы можете прекратить ' +
+        'заполнение анкеты в любой момент без объяснения причин.',
+      siteConfidentiality: 'Ответы обрабатываются анонимно и используются только ' +
+        'в обобщённом виде для научного анализа. Персональные данные (ФИО, телефон, ' +
+        'e-mail) не собираются.'
+    },
+    users: {
+      respondent: { username: 'VNG2027', hash: sha256hex('VNG2027'), active: true },
+      admin: { username: 'admin', hash: sha256hex('admin2027'), mustChange: true }
+    },
+    attempts: {},
+    groups: [
+      { id: 1, code: 'EKS', name: 'Экспериментальная группа' },
+      { id: 2, code: 'KTR', name: 'Контрольная группа' }
+    ],
+    surveys: [],
+    audit: [],
+    seq: { survey: 1, version: 1, response: 1, group: 3 }
+  };
+  DB = db;   // seedDemoResponses использует счётчик
+
+  // реальная анкета исследователя — пустой черновик
+  db.surveys.push({
+    id: db.seq.survey++, code: 'ANK1', title: 'Основная анкета исследования',
+    description: 'Заполните структуру анкеты в панели администратора перед публикацией.',
+    status: 'draft', displayMode: 'pager',
+    welcome: WELCOME_TEXT, consent: CONSENT_TEXT, finalText: FINAL_TEXT,
+    askGroup: false, groupHint: 'Введите код группы, выданный исследователем',
+    askCode: false, codeHint: '',
+    questions: [], versions: [], responses: []
+  });
+
+  // демонстрационная анкета со всеми типами вопросов
+  const demo = {
+    id: db.seq.survey++, code: 'DEMO',
+    title: 'Демонстрационная анкета (тестовые данные)',
+    description: 'Пример анкеты со всеми типами вопросов. Прилагаемые ответы — ' +
+      'тестовые и не учитываются в реальной статистике.',
+    status: 'active', displayMode: 'pager',
+    welcome: WELCOME_TEXT, consent: CONSENT_TEXT, finalText: FINAL_TEXT,
+    askGroup: true, groupHint: 'Введите код группы, выданный исследователем (например, EKS или KTR)',
+    askCode: false, codeHint: '',
+    questions: demoQuestions(), versions: [], responses: []
+  };
+  const snapshot = {
+    welcome: WELCOME_TEXT, consent: CONSENT_TEXT, final_text: FINAL_TEXT,
+    ask_group: true, groupHint: demo.groupHint, group_hint: demo.groupHint,
+    ask_code: false, code_hint: '',
+    questions: demoQuestions()
+  };
+  const ver = { id: db.seq.version++, version: 1, publishedAt: nowStr(), snapshot };
+  demo.versions.push(ver);
+  db.surveys.push(demo);
+  seedDemoResponses(mulberry32(2027), demo, ver.id, { EKS: 1, KTR: 2 });
+
+  db.audit.push({ ts: nowStr(), actor: 'система', action: 'Инициализация базы данных',
+    details: 'Созданы учётные записи, группы, демо-анкета и тестовые ответы' });
+  return db;
+}
+
+/* ------------------- поиск в БД ------------------- */
+
+function getSurveyById(id) { return DB.surveys.find(s => s.id === Number(id)) || null; }
+function getSurveyByCode(code) {
+  return DB.surveys.find(s => s.code.toUpperCase() === String(code).toUpperCase()) || null;
+}
+function getGroup(id) { return DB.groups.find(g => g.id === Number(id)) || null; }
+function latestVersion(s) { return s.versions.length ? s.versions[s.versions.length - 1] : null; }
+function defnOf(s) {   // черновик как серверный объект definition
+  return {
+    welcome: s.welcome, consent: s.consent, final_text: s.finalText,
+    ask_group: !!s.askGroup, group_hint: s.groupHint,
+    ask_code: !!s.askCode, code_hint: s.codeHint,
+    questions: s.questions
+  };
+}
+function versionDefn(v) {   // версия хранит готовый снимок questions
+  return v.snapshot;   // см. publish: {welcome, consent, final_text, ask_group, group_hint, ask_code, code_hint, questions}
+}
+
+/* ------------------- A4. СТАТИСТИЧЕСКИЙ ДВИЖОК -------------------
+   Процент варианта = (выбравшие вариант / действительные ответы на вопрос) × 100.
+   Знаменатель всегда возвращается в поле answered. Для вопросов с несколькими
+   вариантами сумма процентов может превышать 100 %. */
+
+function failErr(status, detail) {
+  const e = new Error('api');
+  e.status = status;
+  e.detail = detail;
+  return e;
+}
+
+function r1(x) { return Math.round((x * 10 + Number.EPSILON)) / 10; }
+function r2(x) { return Math.round((x * 100 + Number.EPSILON)) / 100; }
+
+function meanV(xs) { return xs.reduce((s, x) => s + x, 0) / xs.length; }
+function medianV(xs) {
+  const a = [...xs].sort((p, q) => p - q), n = a.length;
+  if (!n) return null;
+  return n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2;
+}
+function stdV(xs) {
+  if (xs.length < 2) return null;
+  const m = meanV(xs);
+  return Math.sqrt(xs.reduce((s, x) => s + (x - m) * (x - m), 0) / (xs.length - 1));
+}
+function descriptive(values) {
+  if (!values.length) return { n: 0, mean: null, median: null, min: null, max: null, std: null };
+  return {
+    n: values.length,
+    mean: r2(meanV(values)), median: r2(medianV(values)),
+    min: Math.min(...values), max: Math.max(...values),
+    std: values.length > 1 ? r2(stdV(values)) : null
+  };
+}
+function pctOf(count, base) { return base ? r1(count / base * 100) : 0; }
+
+function isAnswered(type, v) {
+  if (v == null) return false;
+  if (['single', 'scale', 'numeric', 'yesno'].includes(type)) return true;
+  if (type === 'multi' || type === 'rank') return Array.isArray(v) && v.length > 0;
+  if (type === 'open' || type === 'short') return typeof v === 'string' && v.trim() !== '';
+  if (type === 'matrix') return typeof v === 'object' && Object.keys(v).length > 0;
+  return false;
+}
+
+function optionStats(options, items, qid, multi) {
+  const counts = {}, groupCounts = {}, groupAnswered = {};
+  options.forEach(o => { counts[o.code] = 0; });
+  let answered = 0;
+  items.forEach(it => {
+    const value = it.answers[qid];
+    if (!isAnswered(multi ? 'multi' : 'single', value)) return;
+    answered++;
+    const gid = String(it.groupId == null ? '' : it.groupId);
+    groupAnswered[gid] = (groupAnswered[gid] || 0) + 1;
+    const gc = groupCounts[gid] = groupCounts[gid] || {};
+    options.forEach(o => { gc[o.code] = gc[o.code] || 0; });
+    const mark = code => { if (code in counts) { counts[code]++; gc[code]++; } };
+    if (multi) value.forEach(c => mark(c && c.code));
+    else mark(value && value.code);
+  });
+  const out = options.map(o => {
+    const byGroup = {};
+    Object.keys(groupCounts).forEach(gid => {
+      const base = groupAnswered[gid] || 0;
+      byGroup[gid] = { count: groupCounts[gid][o.code] || 0, pct: pctOf(groupCounts[gid][o.code], base) };
+    });
+    return { code: o.code, text: o.text, count: counts[o.code],
+      pct: pctOf(counts[o.code], answered), by_group: byGroup };
+  });
+  return { options: out, answered, groupAnswered };
+}
+
+function valuesStats(items, qid) {
+  const values = [], byGroup = {};
+  items.forEach(it => {
+    const v = it.answers[qid];
+    if (typeof v !== 'number' || isNaN(v)) return;
+    values.push(v);
+    const gid = String(it.groupId == null ? '' : it.groupId);
+    (byGroup[gid] = byGroup[gid] || []).push(v);
+  });
+  const bgStats = {};
+  Object.keys(byGroup).forEach(g => { bgStats[g] = descriptive(byGroup[g]); });
+  return { stats: descriptive(values), byGroupStats: bgStats, values };
+}
+
+function computeQuestionStats(q, items) {
+  const t = q.type;
+  const base = {
+    code: q.id, type: t, title: q.title || '', help: q.help || '',
+    indicator: q.indicator || '', required: !!q.required, n: items.length
+  };
+
+  if (t === 'single' || t === 'multi') {
+    const r = optionStats(q.options || [], items, q.id, t === 'multi');
+    base.options = r.options;
+    base.answered = r.answered;
+    base.skipped = items.length - r.answered;
+    base.group_answered = r.groupAnswered;
+    if (t === 'multi') base.multi_note = true;
+    return base;
+  }
+
+  if (t === 'yesno') {
+    const r = optionStats([{ code: 'yes', text: 'Да' }, { code: 'no', text: 'Нет' }],
+      items, q.id, false);
+    base.options = r.options.map(o =>
+      o.code === 'yes' ? { ...o, text: 'Да' } : { ...o, text: 'Нет' });
+    base.answered = r.answered;
+    base.skipped = items.length - r.answered;
+    return base;
+  }
+
+  if (t === 'scale' || t === 'numeric') {
+    const r = valuesStats(items, q.id);
+    base.answered = r.stats.n;
+    base.skipped = items.length - r.stats.n;
+    base.stats = r.stats;
+    base.by_group_stats = r.byGroupStats;
+    if (t === 'numeric') {
+      base.values = r.values;
+      base.unit = (q.numeric || {}).unit || '';
+      base.range = [(q.numeric || {}).min, (q.numeric || {}).max];
+    } else {
+      const sc = q.scale || { min: 1, max: 5 };
+      const lo = sc.min, hi = sc.max;
+      const dist = {};
+      for (let v = lo; v <= hi; v++) dist[String(v)] = 0;
+      items.forEach(it => {
+        const v = it.answers[q.id];
+        if (typeof v === 'number' && v >= lo && v <= hi) dist[String(v)]++;
+      });
+      base.dist = dist;
+      base.scale = sc;
+    }
+    return base;
+  }
+
+  if (t === 'rank') {
+    const options = q.options || [];
+    const positions = {}, totals = {}, gRanks = {};
+    options.forEach(o => { positions[o.code] = {}; totals[o.code] = 0; });
+    let answered = 0;
+    items.forEach(it => {
+      const value = it.answers[q.id];
+      if (!(Array.isArray(value) && value.length)) return;
+      answered++;
+      const gid = String(it.groupId == null ? '' : it.groupId);
+      const gs = gRanks[gid] = gRanks[gid] || {};
+      options.forEach(o => { gs[o.code] = gs[o.code] || [0, 0]; });   // [сумма мест, раз]
+      value.forEach((item, idx) => {
+        const code = item && item.code;
+        if (code in positions) {
+          positions[code][String(idx + 1)] = (positions[code][String(idx + 1)] || 0) + 1;
+          totals[code]++;
+          gs[code][0] += idx + 1;
+          gs[code][1] += 1;
+        }
+      });
+    });
+    base.items = options.map(o => {
+      const byGroupAvg = {};
+      Object.keys(gRanks).forEach(gid => {
+        const s = gRanks[gid][o.code];
+        byGroupAvg[gid] = s && s[1] ? r2(s[0] / s[1]) : null;
+      });
+      const avg = totals[o.code]
+        ? r2(Object.entries(positions[o.code]).reduce((s, [p, c]) => s + Number(p) * c, 0) / totals[o.code])
+        : null;
+      return { code: o.code, text: o.text, positions: positions[o.code],
+        count: totals[o.code], avg_rank: avg, by_group_avg: byGroupAvg };
+    });
+    base.answered = answered;
+    base.skipped = items.length - answered;
+    return base;
+  }
+
+  if (t === 'matrix') {
+    const sc = q.scale || { min: 1, max: 5 };
+    const lo = sc.min, hi = sc.max;
+    const dist = {}, gDist = {};
+    (q.rows || []).forEach(rw => {
+      dist[rw.code] = {};
+      for (let v = lo; v <= hi; v++) dist[rw.code][String(v)] = 0;
+    });
+    items.forEach(it => {
+      const value = it.answers[q.id];
+      if (typeof value !== 'object' || !value) return;
+      const gid = String(it.groupId == null ? '' : it.groupId);
+      const gd = gDist[gid] = gDist[gid] || {};
+      (q.rows || []).forEach(rw => {
+        gd[rw.code] = gd[rw.code] || {};
+        for (let v = lo; v <= hi; v++) gd[rw.code][String(v)] = gd[rw.code][String(v)] || 0;
+        const val = value[rw.code];
+        if (typeof val === 'number' && val >= lo && val <= hi) {
+          dist[rw.code][String(val)]++;
+          gd[rw.code][String(val)]++;
+        }
+      });
+    });
+    base.rows = (q.rows || []).map(rw => {
+      const flat = [];
+      for (let v = lo; v <= hi; v++) flat.push(...Array(dist[rw.code][String(v)]).fill(v));
+      return { code: rw.code, text: rw.text, dist: dist[rw.code], stats: descriptive(flat) };
+    });
+    base.scale = sc;
+    base.answered = items.filter(it => isAnswered('matrix', it.answers[q.id])).length;
+    base.skipped = items.length - base.answered;
+    return base;
+  }
+
+  // open / short — исходные тексты без изменений
+  const texts = [], byGroupTexts = {};
+  items.forEach(it => {
+    const v = it.answers[q.id];
+    if (!isAnswered('open', v)) return;
+    texts.push(v);
+    const gid = String(it.groupId == null ? '' : it.groupId);
+    (byGroupTexts[gid] = byGroupTexts[gid] || []).push(v);
+  });
+  base.texts = texts;
+  base.by_group_texts = byGroupTexts;
+  base.answered = texts.length;
+  base.skipped = items.length - texts.length;
+  return base;
+}
+
+function computeSurveyStats(questions, items) {
+  return questions.map(q => computeQuestionStats(q, items));
+}
+
+function computeOverview(rows) {
+  const byDate = {}, byGroup = {};
+  let first = null, last = null;
+  rows.forEach(r => {
+    const d = String(r.createdAt).slice(0, 10);
+    byDate[d] = (byDate[d] || 0) + 1;
+    const gid = String(r.groupId == null ? '' : r.groupId);
+    byGroup[gid] = (byGroup[gid] || 0) + 1;
+    if (!first || r.createdAt < first) first = r.createdAt;
+    if (!last || r.createdAt > last) last = r.createdAt;
+  });
+  // непрерывная линия динамики: пропущенные даты — нули
+  const dates = Object.keys(byDate).sort();
+  if (dates.length) {
+    const cur = new Date(dates[0] + 'T00:00:00');
+    const end = new Date(dates[dates.length - 1] + 'T00:00:00');
+    const filled = {};
+    while (cur <= end) {
+      const key = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') +
+        '-' + String(cur.getDate()).padStart(2, '0');
+      filled[key] = byDate[key] || 0;
+      cur.setDate(cur.getDate() + 1);
+    }
+    Object.keys(byDate).forEach(k => { if (!(k in filled)) filled[k] = byDate[k]; });
+    Object.assign(byDate, filled);
+  }
+  return { total: rows.length, by_date: byDate, by_group: byGroup,
+    first_response_at: first, last_response_at: last };
+}
+
+/* ------------------- A5. ПРОВЕРКА ОТВЕТОВ И ОПРЕДЕЛЕНИЙ ------------------- */
+
+function validateAnswers(questions, answers) {
+  const errors = {}, norm = {};
+  if (typeof answers !== 'object' || answers == null) return { errors: { _: 'Некорректные ответы' }, norm };
+  questions.forEach(q => {
+    const code = q.id, t = q.type;
+    const value = answers[code];
+    const optMap = {};
+    (q.options || []).forEach(o => { optMap[o.code] = o.text; });
+
+    if (t === 'single') {
+      if (value && typeof value === 'object' && optMap[value.code] != null)
+        norm[code] = { code: value.code, text: optMap[value.code] };
+      else if (q.required) errors[code] = 'Выберите один из вариантов';
+    } else if (t === 'multi') {
+      const chosen = [];
+      (Array.isArray(value) ? value : []).forEach(v => {
+        const c = v && v.code;
+        if (optMap[c] != null && !chosen.some(x => x.code === c))
+          chosen.push({ code: c, text: optMap[c] });
+      });
+      if (chosen.length) norm[code] = chosen;
+      else if (q.required) errors[code] = 'Выберите хотя бы один вариант';
+    } else if (t === 'yesno') {
+      if (value === 'yes' || value === 'no') norm[code] = value;
+      else if (q.required) errors[code] = 'Выберите «Да» или «Нет»';
+    } else if (t === 'scale') {
+      const sc = q.scale || { min: 1, max: 5 };
+      if (typeof value === 'number' && value >= sc.min && value <= sc.max)
+        norm[code] = value;
+      else if (q.required) errors[code] = `Укажите значение шкалы от ${sc.min} до ${sc.max}`;
+    } else if (t === 'numeric') {
+      const n = q.numeric || {};
+      if (typeof value === 'number' && !isNaN(value)) {
+        if ((n.min != null && value < n.min) || (n.max != null && value > n.max))
+          errors[code] = `Число должно быть от ${n.min} до ${n.max}`;
+        else norm[code] = value;
+      } else if (q.required) errors[code] = 'Введите число';
+    } else if (t === 'open' || t === 'short') {
+      const limit = t === 'open' ? 5000 : 300;
+      if (typeof value === 'string' && value.trim())
+        norm[code] = value.trim().slice(0, limit);
+      else if (q.required) errors[code] = 'Введите ответ';
+    } else if (t === 'rank') {
+      const order = [];
+      (Array.isArray(value) ? value : []).forEach(v => {
+        const c = v && v.code;
+        if (optMap[c] != null && !order.includes(c)) order.push(c);
+      });
+      const allCodes = (q.options || []).map(o => o.code).sort().join(',');
+      if (q.required && order.sort().join(',') !== allCodes)
+        errors[code] = 'Расположите все варианты по местам';
+      else if (order.length) norm[code] = order.map(c => ({ code: c, text: optMap[c] }));
+      else if (q.required) errors[code] = 'Расположите все варианты по местам';
+    } else if (t === 'matrix') {
+      const sc = q.scale || { min: 1, max: 5 };
+      const rowCodes = (q.rows || []).map(r => r.code);
+      const clean = {};
+      if (typeof value === 'object' && value) {
+        rowCodes.forEach(rc => {
+          const v = value[rc];
+          if (typeof v === 'number' && v >= sc.min && v <= sc.max) clean[rc] = v;
+        });
+      }
+      if (Object.keys(clean).length) norm[code] = clean;
+      if (q.required && Object.keys(clean).length !== rowCodes.length)
+        errors[code] = 'Отметьте ответ в каждой строке';
+    }
+  });
+  return { errors, norm };
+}
+
+function validateDefinition(defn) {
+  if (typeof defn !== 'object' || !defn || !Array.isArray(defn.questions))
+    throw failErr(400, 'Некорректное определение анкеты');
+  const errors = [];
+  const questions = defn.questions;
+  if (questions.length > 200) throw failErr(400, 'Допускается не более 200 вопросов');
+  const ids = new Set();
+  questions.forEach((q, i) => {
+    const qid = String(q && q.id || ''), label = qid || ('№' + (i + 1));
+    if (!QUESTION_TYPES.includes(q.type)) {
+      errors.push(`Вопрос ${label}: неизвестный тип «${q.type}»`);
+      return;
+    }
+    if (!qid || ids.has(qid)) { errors.push(`Вопрос №${i + 1}: некорректный или повторяющийся код`); return; }
+    ids.add(qid);
+    if (!String(q.title || '').trim()) errors.push(`Вопрос ${label}: не задан текст`);
+    if (['single', 'multi', 'rank'].includes(q.type)) {
+      const opts = q.options || [];
+      if (opts.length < 2) errors.push(`Вопрос ${label}: нужно не менее двух вариантов ответа`);
+      else {
+        const codes = opts.map(o => o && o.code);
+        if (codes.some(c => !c) || new Set(codes).size !== codes.length)
+          errors.push(`Вопрос ${label}: повторяющиеся коды вариантов`);
+        if (opts.length > 40) errors.push(`Вопрос ${label}: слишком много вариантов`);
+      }
+    }
+    if (['scale', 'matrix'].includes(q.type)) {
+      const sc = q.scale || {};
+      if (!(Number.isInteger(sc.min) && Number.isInteger(sc.max) && sc.min < sc.max && sc.max <= sc.min + 20))
+        errors.push(`Вопрос ${label}: некорректная шкала (min/max)`);
+    }
+    if (q.type === 'matrix') {
+      const rows = q.rows || [];
+      if (!rows.length) errors.push(`Вопрос ${label}: нужна хотя бы одна строка матрицы`);
+      else {
+        const codes = rows.map(r => r && r.code);
+        if (codes.some(c => !c) || new Set(codes).size !== codes.length)
+          errors.push(`Вопрос ${label}: повторяющиеся коды строк`);
+      }
+    }
+  });
+  if (errors.length)
+    throw failErr(400, { message: 'Исправьте ошибки структуры анкеты', errors });
+}
+
+/* ------------------- A6. ЭКСПОРТ ДАННЫХ ------------------- */
+
+function downloadBlob(filename, mime, data) {
+  const blob = data instanceof Blob ? data : new Blob([data], { type: mime });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 3000);
+}
+
+function xesc(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&apos;');
+}
+
+/* ---- широкая таблица данных: заголовки и строки (как в серверной версии) ---- */
+
+function exportRows(survey, version, questions, responses, groups) {
+  const gById = {};
+  groups.forEach(g => { gById[g.id] = g; });
+  const headers = ['id_анкеты', 'код_анкеты', 'анкета', 'версия', 'код_группы',
+    'группа', 'код_респондента', 'дата_отправки', 'тестовая'];
+  questions.forEach(q => {
+    if (q.type === 'single') headers.push(q.id, q.id + '_код');
+    else if (q.type === 'multi') headers.push(q.id, ...(q.options || []).map(o => q.id + '_' + o.code));
+    else if (q.type === 'rank') headers.push(q.id, ...(q.options || []).map(o => q.id + '_' + o.code + '_место'));
+    else if (q.type === 'matrix') headers.push(...(q.rows || []).map(r => q.id + '_' + r.code));
+    else headers.push(q.id);
+  });
+  const rows = responses.map(r => {
+    const g = r.groupId ? gById[r.groupId] : null;
+    const row = [r.id, survey.code, survey.title, version,
+      g ? g.code : '', g ? g.name : '', r.code || '', r.createdAt,
+      r.isTest ? 'Да' : 'Нет'];
+    questions.forEach(q => {
+      const v = (r.answers || {})[q.id];
+      if (q.type === 'single' && v && typeof v === 'object') {
+        row.push(v.text || '', v.code || '');
+      } else if (q.type === 'multi' && Array.isArray(v)) {
+        const chosen = new Set(v.map(c => c.code));
+        row.push(v.map(c => c.text).join('; '));
+        (q.options || []).forEach(o => row.push(chosen.has(o.code) ? 1 : 0));
+      } else if (q.type === 'yesno') {
+        row.push(v === 'yes' ? 'Да' : v === 'no' ? 'Нет' : '');
+      } else if (q.type === 'scale' || q.type === 'numeric') {
+        row.push(typeof v === 'number' ? v : '');
+      } else if (q.type === 'open' || q.type === 'short') {
+        row.push(v || '');
+      } else if (q.type === 'rank' && Array.isArray(v)) {
+        const order = v.map(c => c.code);
+        row.push(v.map((c, i) => `${i + 1}) ${c.text}`).join('; '));
+        (q.options || []).forEach(o =>
+          row.push(order.includes(o.code) ? order.indexOf(o.code) + 1 : ''));
+      } else if (q.type === 'matrix' && typeof v === 'object' && v) {
+        (q.rows || []).forEach(rw => {
+          const val = v[rw.code];
+          row.push(typeof val === 'number' ? val : '');
+        });
+      } else {   // незаполненный вопрос — пустые ячейки
+        if (q.type === 'single') row.push('', '');
+        else if (q.type === 'multi' || q.type === 'rank') row.push('', ...(q.options || []).map(() => ''));
+        else if (q.type === 'matrix') row.push(...(q.rows || []).map(() => ''));
+        else row.push('');
+      }
+    });
+    return row;
+  });
+  return { headers, rows };
+}
+
+function csvCell(v) {
+  const s = String(v == null ? '' : v);
+  return /[";\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+}
+
+function buildCsv(survey, version, questions, responses, groups) {
+  const { headers, rows } = exportRows(survey, version, questions, responses, groups);
+  const lines = [headers.map(csvCell).join(';')];
+  rows.forEach(r => lines.push(r.map(csvCell).join(';')));
+  return '\ufeff' + lines.join('\r\n');
+}
+
+/* ---- ZIP-архив (метод STORE) и XLSX ---- */
+
+const CRC_TABLE = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[n] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32(u8) {
+  let crc = 0 ^ (-1);
+  for (let i = 0; i < u8.length; i++)
+    crc = (crc >>> 8) ^ CRC_TABLE[(crc ^ u8[i]) & 0xFF];
+  return (crc ^ (-1)) >>> 0;
+}
+
+function makeZip(files) {   // files: [{name, data: Uint8Array}]
+  const w16 = v => new Uint8Array([v & 255, (v >>> 8) & 255]);
+  const w32 = v => new Uint8Array([v & 255, (v >>> 8) & 255, (v >>> 16) & 255, (v >>> 24) & 255]);
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0;
+  files.forEach(f => {
+    const name = enc.encode(f.name);
+    const crc = crc32(f.data);
+    const head = new Uint8Array(30 + name.length);
+    head.set(w32(0x04034b50), 0);
+    head.set(w16(20), 4);           // версия
+    head.set(w16(0x0800), 6);       // флаг UTF-8 имён
+    head.set(w16(0), 8);            // метод: без сжатия
+    head.set(w16(0), 10); head.set(w16(0), 12);   // время, дата
+    head.set(w32(crc), 14);
+    head.set(w32(f.data.length), 18);
+    head.set(w32(f.data.length), 22);
+    head.set(w16(name.length), 26);
+    head.set(w16(0), 28);
+    head.set(name, 30);
+    parts.push(head, f.data);
+    const cen = new Uint8Array(46 + name.length);
+    cen.set(w32(0x02014b50), 0);
+    cen.set(w16(20), 4); cen.set(w16(20), 6);
+    cen.set(w16(0x0800), 8); cen.set(w16(0), 10);
+    cen.set(w16(0), 12); cen.set(w16(0), 14);
+    cen.set(w32(crc), 16);
+    cen.set(w32(f.data.length), 20);
+    cen.set(w32(f.data.length), 24);
+    cen.set(w16(name.length), 28);
+    cen.set(w16(0), 30); cen.set(w16(0), 32); cen.set(w16(0), 34);
+    cen.set(w16(0), 36); cen.set(w32(0), 38);
+    cen.set(w32(offset), 42);
+    cen.set(name, 46);
+    central.push(cen);
+    offset += head.length + f.data.length;
+  });
+  const cdSize = central.reduce((s, c) => s + c.length, 0);
+  const eocd = new Uint8Array(22);
+  eocd.set(w32(0x06054b50), 0);
+  eocd.set(w16(files.length), 8); eocd.set(w16(files.length), 10);
+  eocd.set(w32(cdSize), 12);
+  eocd.set(w32(offset), 16);
+  const all = [...parts, ...central, eocd];
+  let len = 0;
+  all.forEach(p => len += p.length);
+  const out = new Uint8Array(len);
+  let pos = 0;
+  all.forEach(p => { out.set(p, pos); pos += p.length; });
+  return out;
+}
+
+function colLetter(n) {
+  let s = '';
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = (n - 1 - r) / 26;
+  }
+  return s;
+}
+
+function sheetXml(rows, boldHeader) {
+  const enc = new TextEncoder();
+  let xml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>';
+  rows.forEach((row, ri) => {
+    xml += `<row r="${ri + 1}">`;
+    row.forEach((v, ci) => {
+      const ref = colLetter(ci + 1) + (ri + 1);
+      const style = (boldHeader && ri === 0) ? ' s="1"' : '';
+      if (v === null || v === '') xml += `<c r="${ref}"${style}/>`;
+      else if (typeof v === 'number') xml += `<c r="${ref}"${style}><v>${v}</v></c>`;
+      else xml += `<c r="${ref}" t="inlineStr"${style}><is><t xml:space="preserve">${xesc(v)}</t></is></c>`;
+    });
+    xml += '</row>';
+  });
+  xml += '</sheetData></worksheet>';
+  return enc.encode(xml);
+}
+
+function buildXlsx(sheets) {   // sheets: [{name, rows, boldHeader}]
+  const enc = new TextEncoder();
+  const overrides = sheets.map((_, i) =>
+    `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType=` +
+    `"application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('');
+  const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+    overrides +
+    '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+  const rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+  const sheetTags = sheets.map((s, i) =>
+    `<sheet name="${xesc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('');
+  const workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" ' +
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">' +
+    `<sheets>${sheetTags}</sheets></workbook>`;
+  const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    sheets.map((_, i) =>
+      `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') +
+    '<Relationship Id="rIdSt" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
+    '</Relationships>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+    '<fonts count="2"><font><sz val="11"/><name val="Calibri"/></font>' +
+    '<font><b/><sz val="11"/><name val="Calibri"/></font></fonts>' +
+    '<fills count="2"><fill><patternFill patternType="none"/></fill>' +
+    '<fill><patternFill patternType="gray125"/></fill></fills>' +
+    '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+    '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+    '<cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+    '<xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs></styleSheet>';
+  const files = [{ name: '[Content_Types].xml', data: enc.encode(contentTypes) },
+    { name: '_rels/.rels', data: enc.encode(rootRels) },
+    { name: 'xl/workbook.xml', data: enc.encode(workbook) },
+    { name: 'xl/_rels/workbook.xml.rels', data: enc.encode(rels) },
+    { name: 'xl/styles.xml', data: enc.encode(styles) }];
+  sheets.forEach((s, i) => files.push({ name: `xl/worksheets/sheet${i + 1}.xml`,
+    data: sheetXml(s.rows, s.boldHeader !== false) }));
+  return makeZip(files);
+}
+
+/* ---- сводные таблицы и кодировка для XLSX ---- */
+
+function fmtPctS(p) { return p == null ? '—' : String(p).replace('.', ',') + ' %'; }
+
+function summaryRows(questions, items, groups) {
+  const rows = [['Анкета — сводные результаты (рассчитано автоматически)']];
+  const stats = computeSurveyStats(questions, items);
+  const gIds = groups.map(g => String(g.id));
+  stats.forEach(s => {
+    rows.push([]);
+    rows.push([`Вопрос ${s.code}. ${s.title}`]);
+    rows.push([`Тип: ${s.type}; показатель: ${s.indicator || '—'}; ` +
+      `обязательный: ${s.required ? 'да' : 'нет'}`]);
+    let base = `Действительных ответов: ${s.answered} из ${s.n}; пропусков: ${s.skipped}`;
+    if (['single', 'multi', 'yesno'].includes(s.type)) {
+      if (s.type === 'multi') base += ' (проценты — от числа ответивших; сумма может превышать 100 %)';
+      rows.push([base]);
+      rows.push(['Вариант ответа', 'Абс.', '% от ответивших',
+        ...groups.map(g => g.name + ' (' + g.code + ')')]);
+      s.options.forEach(o => {
+        const cells = [o.text, o.count, fmtPctS(o.pct)];
+        gIds.forEach(gid => {
+          const bg = o.by_group[gid];
+          cells.push(bg ? `${bg.count} (${fmtPctS(bg.pct)})` : '—');
+        });
+        rows.push(cells);
+      });
+    } else if (s.type === 'scale' || s.type === 'numeric') {
+      rows.push([base]);
+      rows.push(['Показатель', 'Значение']);
+      rows.push(['Наблюдений (n)', s.stats.n]);
+      rows.push(['Среднее', s.stats.mean == null ? '—' : s.stats.mean]);
+      rows.push(['Медиана', s.stats.median == null ? '—' : s.stats.median]);
+      rows.push(['Минимум', s.stats.min == null ? '—' : s.stats.min]);
+      rows.push(['Максимум', s.stats.max == null ? '—' : s.stats.max]);
+      rows.push(['Станд. отклонение (n-1)', s.stats.std == null ? '—' : s.stats.std]);
+      if (s.type === 'scale') {
+        rows.push(['Распределение по значениям', '']);
+        Object.keys(s.dist).sort().forEach(v => rows.push([v, s.dist[v]]));
+      }
+    } else if (s.type === 'rank') {
+      rows.push([base + ' (среднее место: 1 — наиболее значимый)']);
+      rows.push(['Фактор', 'Среднее место', 'Ранжировали, раз']);
+      s.items.forEach(o => rows.push([o.text, o.avg_rank == null ? '—' : o.avg_rank, o.count]));
+    } else if (s.type === 'matrix') {
+      rows.push([base]);
+      const lo = s.scale.min, hi = s.scale.max;
+      const cols = [];
+      for (let v = lo; v <= hi; v++) cols.push(String(v));
+      rows.push(['Утверждение', ...cols, 'Среднее']);
+      s.rows.forEach(rw => rows.push([rw.text,
+        ...cols.map(v => rw.dist[v] || 0),
+        rw.stats.mean == null ? '—' : rw.stats.mean]));
+    } else {
+      rows.push([base + '; исходные тексты приведены без изменений']);
+      s.texts.forEach(t => rows.push([t]));
+    }
+  });
+  return rows;
+}
+
+function codebookRows(questions) {
+  const rows = [['Элемент', 'Код', 'Текст']];
+  questions.forEach(q => {
+    rows.push(['Вопрос', q.id, q.title]);
+    (q.options || []).forEach(o => rows.push(['Вариант ' + q.id, o.code, o.text]));
+    (q.rows || []).forEach(rw => rows.push(['Строка ' + q.id, rw.code, rw.text]));
+    if (q.scale && q.scale.labels)
+      Object.entries(q.scale.labels).forEach(([v, t]) =>
+        rows.push(['Значение шкалы ' + q.id, v, t]));
+  });
+  return rows;
+}
+
+function buildXlsxExport(survey, version, questions, responses, items, groups) {
+  const { headers, rows } = exportRows(survey, version, questions, responses, groups);
+  return buildXlsx([
+    { name: 'Данные', rows: [headers, ...rows] },
+    { name: 'Кодировка', rows: codebookRows(questions) },
+    { name: 'Сводные таблицы', rows: summaryRows(questions, items, groups), boldHeader: false }
+  ]);
+}
+
+/* ---- DOCX-отчёт ---- */
+
+function wP(text, opts) {
+  const o = opts || {};
+  const rpr = '<w:rPr>' + (o.bold ? '<w:b/>' : '') + (o.italic ? '<w:i/>' : '') +
+    (o.size ? `<w:sz w:val="${o.size}"/>` : '') + '</w:rPr>';
+  const ppr = '<w:pPr>' + (o.align ? `<w:jc w:val="${o.align}"/>` : '') +
+    (o.before ? `<w:spacing w:before="${o.before}"/>` : '') + '</w:pPr>';
+  const parts = String(text == null ? '' : text).split('\n');
+  const body = parts.map(t => `<w:t xml:space="preserve">${xesc(t)}</w:t>`).join('<w:br/>');
+  return `<w:p>${ppr}<w:r>${rpr}${body}</w:r></w:p>`;
+}
+
+function wTable(rows, widths) {
+  const border = '<w:tblBorders>' + ['top', 'left', 'bottom', 'right', 'insideH', 'insideV']
+    .map(s => `<w:${s} w:val="single" w:sz="4" w:color="AAAAAA"/>`).join('') + '</w:tblBorders>';
+  const grid = '<w:tblGrid>' + widths.map(w => `<w:gridCol w:w="${w}"/>`).join('') + '</w:tblGrid>';
+  const trs = rows.map((r, i) =>
+    '<w:tr>' + r.map((v, k) =>
+      `<w:tc><w:tcPr><w:tcW w:w="${widths[k] || 2000}" w:type="dxa"/></w:tcPr>` +
+      wP(v, { bold: i === 0 }) + '</w:tc>').join('') + '</w:tr>').join('');
+  return `<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>${border}</w:tblPr>${grid}${trs}</w:tbl>` + wP('');
+}
+
+function buildDocxReport(survey, version, questions, items, groups, overview) {
+  let body = '';
+  body += wP('НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ ПЛАТФОРМА', { bold: true, size: 24, align: 'center' });
+  body += wP('Отчёт о результатах анкетирования', { bold: true, size: 32, align: 'center' });
+  body += wP('');
+  body += wP('Анкета: ' + survey.title, { bold: true });
+  body += wP(`Код анкеты: ${survey.code}; версия: ${version}`);
+  body += wP(`Период сбора данных: ${overview.first_response_at || '—'} — ${overview.last_response_at || '—'}`);
+  body += wP('Всего анкет: ' + overview.total);
+  groups.forEach(g => body += wP(`Группа ${g.name} (${g.code}): ${overview.by_group[String(g.id)] || 0}`));
+  body += wP('Проценты рассчитаны от числа действительных ответов на вопрос.', { italic: true });
+
+  const stats = computeSurveyStats(questions, items);
+  stats.forEach(s => {
+    body += wP(`Вопрос ${s.code}. ${s.title}`, { bold: true, before: 240 });
+    if (s.help) body += wP(s.help, { italic: true });
+    body += wP(`Действительных ответов: ${s.answered} из ${s.n}; пропусков: ${s.skipped}`);
+    if (['single', 'multi', 'yesno'].includes(s.type)) {
+      if (s.type === 'multi') body += wP('Сумма процентов может превышать 100 %.', { italic: true });
+      let rows;
+      if (groups.length >= 2) {
+        rows = [['Вариант', 'Абс.', '%', ...groups.map(g => g.code)]];
+        s.options.forEach(o => rows.push([o.text, String(o.count), fmtPctS(o.pct),
+          ...groups.map(g => { const bg = o.by_group[String(g.id)]; return bg ? fmtPctS(bg.pct) : '—'; })]));
+      } else {
+        rows = [['Вариант', 'Абс.', '%']];
+        s.options.forEach(o => rows.push([o.text, String(o.count), fmtPctS(o.pct)]));
+      }
+      body += wTable(rows, [3400, 900, 1100, ...groups.map(() => 900)]);
+    } else if (s.type === 'scale' || s.type === 'numeric') {
+      body += wTable([
+        ['Показатель', 'Значение'],
+        ['Наблюдений (n)', String(s.stats.n)],
+        ['Среднее', String(s.stats.mean)],
+        ['Медиана', String(s.stats.median)],
+        ['Минимум', String(s.stats.min)],
+        ['Максимум', String(s.stats.max)],
+        ['Станд. отклонение (n-1)', String(s.stats.std)]
+      ], [4200, 1800]);
+      if (s.type === 'scale') {
+        const rows = [['Значение шкалы', 'Число выбравших']];
+        Object.keys(s.dist).sort().forEach(v => rows.push([v, String(s.dist[v])]));
+        body += wTable(rows, [4200, 1800]);
+      }
+    } else if (s.type === 'rank') {
+      const rows = [['Фактор', 'Среднее место', 'Ранжировали, раз']];
+      s.items.forEach(o => rows.push([o.text,
+        o.avg_rank == null ? '—' : String(o.avg_rank), String(o.count)]));
+      body += wTable(rows, [4200, 1800, 1800]);
+    } else if (s.type === 'matrix') {
+      const lo = s.scale.min, hi = s.scale.max;
+      const cols = [];
+      for (let v = lo; v <= hi; v++) cols.push(String(v));
+      const rows = [['Утверждение', ...cols, 'Среднее']];
+      s.rows.forEach(rw => rows.push([rw.text,
+        ...cols.map(v => String(rw.dist[v] || 0)),
+        rw.stats.mean == null ? '—' : String(rw.stats.mean)]));
+      body += wTable(rows, [3600, ...cols.map(() => 700), 1000]);
+    } else {
+      s.texts.forEach(t => body += wP('— ' + t));
+    }
+  });
+  body += wP('Отчёт сформирован автоматически.', { italic: true, size: 18 });
+
+  const document = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    `<w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/>` +
+    '<w:pgMar w:top="1134" w:right="850" w:bottom="1134" w:left="850"/></w:sectPr></w:body></w:document>';
+  const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
+    '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
+    '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>';
+  const rootRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+    '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>';
+  const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
+    '<w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">' +
+    '<w:docDefaults><w:rPrDefault><w:rPr>' +
+    '<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/>' +
+    '</w:rPr></w:rPrDefault></w:docDefaults></w:styles>';
+  const enc = new TextEncoder();
+  return makeZip([
+    { name: '[Content_Types].xml', data: enc.encode(contentTypes) },
+    { name: '_rels/.rels', data: enc.encode(rootRels) },
+    { name: 'word/document.xml', data: enc.encode(document) },
+    { name: 'word/styles.xml', data: enc.encode(styles) }
+  ]);
+}
+
+/* ---- резервная копия и восстановление (JSON) ---- */
+
+function backupFilename() {
+  const s = nowStr().replace(/[-:]/g, '').replace(' ', '_').slice(0, 15);
+  return `platforma_backup_${s}.json`;
+}
+
+function doBackup() {
+  downloadBlob(backupFilename(), 'application/json',
+    JSON.stringify(DB, null, 1));
+  dbAudit(session().username || '—', 'Резервное копирование',
+    `анкет: ${DB.surveys.length}, ответов: ${DB.surveys.reduce((s, x) => s + x.responses.length, 0)}`);
+  saveDB();
+  toast('Резервная копия сохранена', 'ok');
+}
+
+function doRestore(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    let data;
+    try { data = JSON.parse(reader.result); } catch (e) {
+      toast('Файл не является корректной копией', 'err'); return;
+    }
+    if (!data || data.v !== 1 || !Array.isArray(data.surveys)) {
+      toast('Файл не является копией базы платформы', 'err'); return;
+    }
+    openModal(`<h3>Восстановить данные из копии?</h3>
+      <p class="muted">Текущие данные этого браузера будут полностью заменены
+      содержимым копии: анкет — ${data.surveys.length}, ответов —
+      ${data.surveys.reduce((s, x) => s + (x.responses || []).length, 0)}.</p>
+      <div class="btn-row"><button class="btn btn-ghost" id="m-no">Отмена</button>
+      <span class="spacer"></span><button class="btn btn-primary" id="m-yes">Восстановить</button></div>`)
+      .querySelector('#m-no').addEventListener('click', closeModal);
+    document.getElementById('m-yes').addEventListener('click', () => {
+      DB = data;
+      saveDB();
+      dbAudit(session().username || '—', 'Восстановление из копии', file.name);
+      saveDB();
+      closeModal();
+      toast('База восстановлена', 'ok');
+      adminSel.surveyList = null;
+      route();
+    });
+  };
+  reader.readAsText(file);
+}
+
+/* ------------------- A7. СЕССИИ ------------------- */
+
+function session() {
+  try {
+    const s = JSON.parse(sessionStorage.getItem(SESSION_KEY) || 'null');
+    if (s && s.expires > Date.now()) return s;
+  } catch (e) { /* нет сессии */ }
+  return null;
+}
+function setSession(s) { sessionStorage.setItem(SESSION_KEY, JSON.stringify(s)); }
+function clearSession() { sessionStorage.removeItem(SESSION_KEY); }
+
+/* ------------------- API-ФАСАД (те же контракты, что у сервера) ------------------- */
+
+async function api(method, url, body) {
+  const [path, query] = url.split('?');
+  const qs = {};
+  new URLSearchParams(query || '').forEach((v, k) => { qs[k] = v; });
+  const m = method.toUpperCase();
+  const need = role => {
+    const s = session();
+    if (!s) throw failErr(401, 'Требуется вход в систему');
+    if (s.role !== role) throw failErr(403, 'Недостаточно прав');
+    return s;
+  };
+  DB.tokens = DB.tokens || {};
+
+  /* ---------- публичные ---------- */
+
+  if (m === 'GET' && path === '/api/site-info') {
+    return { ok: true, title: DB.settings.siteTitle, goal: DB.settings.siteGoal,
+      voluntary: DB.settings.siteVoluntary,
+      confidentiality: DB.settings.siteConfidentiality };
+  }
+
+  if (m === 'POST' && path === '/api/login') {
+    const username = String((body || {}).username || '').trim();
+    const password = String((body || {}).password || '');
+    if (!username || !password) throw failErr(400, 'Укажите логин и пароль');
+    const key = username.toLowerCase();
+    const att = DB.attempts[key];
+    if (att && att.blockedUntil > Date.now())
+      throw failErr(429, 'Слишком много неудачных попыток входа. Повторите через 15 минут.');
+    let role = null, user = null;
+    if (username === DB.users.admin.username) { role = 'admin'; user = DB.users.admin; }
+    else if (username === DB.users.respondent.username) { role = 'respondent'; user = DB.users.respondent; }
+    if (!user || user.hash !== sha256hex(password)) {
+      const fails = (att ? att.fails : 0) + 1;
+      const blockedUntil = fails >= LOGIN_MAX_FAILS ? Date.now() + LOGIN_BLOCK_MS : 0;
+      DB.attempts[key] = { fails, blockedUntil };
+      if (blockedUntil) dbAudit('неизвестный', 'Блокировка входа', 'Учётная запись: ' + username);
+      saveDB();
+      throw failErr(401, 'Неверный логин или пароль');
+    }
+    if (role === 'respondent' && !user.active)
+      throw failErr(403, 'Доступ для респондентов временно закрыт администратором');
+    delete DB.attempts[key];
+    setSession({ role, username, expires: Date.now() + SESSION_TTL_MS });
+    dbAudit(username, 'Вход в систему', role);
+    saveDB();
+    return { ok: true, role, username,
+      must_change: role === 'admin' && !!user.mustChange };
+  }
+
+  if (m === 'POST' && path === '/api/logout') {
+    if (session()) dbAudit(session().username, 'Выход из системы', '');
+    clearSession();
+    saveDB();
+    return { ok: true };
+  }
+
+  if (m === 'GET' && path === '/api/me') {
+    const s = session();
+    if (!s) return { ok: true, role: null, username: '' };
+    const user = s.role === 'admin' ? DB.users.admin : DB.users.respondent;
+    return { ok: true, role: s.role, username: s.username,
+      must_change: s.role === 'admin' && !!user.mustChange };
+  }
+
+  /* ---------- респондент ---------- */
+
+  if (m === 'GET' && path === '/api/surveys') {
+    need('respondent');
+    return { ok: true, surveys: DB.surveys
+      .filter(s => s.status === 'active')
+      .map(s => ({ id: s.id, code: s.code, title: s.title, description: s.description })) };
+  }
+
+  let match = path.match(/^\/api\/survey\/([A-Za-z0-9_-]+)$/);
+  if (m === 'GET' && match) {
+    need('respondent');
+    const s = getSurveyByCode(match[1]);
+    if (!s || s.status !== 'active')
+      throw failErr(404, 'Анкета не найдена или сбор ответов завершён');
+    const v = latestVersion(s);
+    if (!v) throw failErr(404, 'Анкета ещё не опубликована');
+    const token = genToken();
+    DB.tokens[token] = { surveyId: s.id, used: false };
+    saveDB();
+    return { ok: true,
+      survey: { id: s.id, code: s.code, title: s.title, description: s.description },
+      version_id: v.id, version: v.version,
+      definition: { ...v.snapshot, display_mode: s.displayMode },
+      submit_token: token };
+  }
+
+  match = path.match(/^\/api\/survey\/([A-Za-z0-9_-]+)\/submit$/);
+  if (m === 'POST' && match) {
+    need('respondent');
+    const s = getSurveyByCode(match[1]);
+    if (!s || s.status !== 'active')
+      throw failErr(404, 'Анкета не найдена или сбор ответов завершён');
+    const v = latestVersion(s);
+    if (!v) throw failErr(404, 'Анкета ещё не опубликована');
+    const defn = v.snapshot;
+    if ((body || {}).consent !== true)
+      throw failErr(400, 'Необходимо согласие на обработку ответов');
+    const tk = DB.tokens[(body || {}).submit_token];
+    if (!tk || tk.surveyId !== s.id || tk.used)
+      throw failErr(409, 'Эта анкета уже была отправлена. Повторная отправка не требуется.');
+    const { errors, norm } = validateAnswers(defn.questions, (body || {}).answers || {});
+    const allErrors = { ...errors };
+    let groupId = null;
+    const groupCode = String((body || {}).group_code || '').trim().toUpperCase();
+    if (defn.ask_group) {
+      const g = DB.groups.find(g => g.code.toUpperCase() === groupCode);
+      if (g) groupId = g.id;
+      else allErrors._group = 'Код группы не распознан';
+    }
+    if (Object.keys(allErrors).length) {
+      throw failErr(400, {
+        message: Object.keys(errors).length ? 'Заполните обязательные вопросы' : 'Укажите корректный код группы',
+        errors: allErrors });
+    }
+    tk.used = true;
+    const id = DB.seq.response++;
+    s.responses.push({
+      id, versionId: v.id, groupId,
+      code: defn.ask_code ? String((body || {}).respondent_code || '').trim().slice(0, 64) : '',
+      answers: norm, isTest: 0, createdAt: nowStr(),
+      token: body.submit_token
+    });
+    saveDB();
+    return { ok: true, response_id: id, created_at: nowStr(),
+      final_text: defn.final_text || '' };
+  }
+
+  /* ---------- администратор: анкеты ---------- */
+
+  if (m === 'GET' && path === '/api/admin/surveys') {
+    need('admin');
+    return { ok: true, surveys: DB.surveys.map(s => ({
+      id: s.id, code: s.code, title: s.title, description: s.description,
+      status: s.status, display_mode: s.displayMode,
+      draft_definition: defnOf(s),
+      responses: s.responses.length,
+      latest_version: latestVersion(s) ? latestVersion(s).version : 0
+    })) };
+  }
+
+  if (m === 'POST' && path === '/api/admin/surveys') {
+    const s = need('admin');
+    const code = String((body || {}).code || '').trim().toUpperCase();
+    const title = String((body || {}).title || '').trim();
+    if (!/^[A-ZА-ЯЁ0-9_-]{2,20}$/i.test(code))
+      throw failErr(400, 'Код анкеты: 2–20 символов (латиница, цифры, дефис)');
+    if (!title) throw failErr(400, 'Укажите название анкеты');
+    if (getSurveyByCode(code)) throw failErr(400, 'Анкета с таким кодом уже существует');
+    const mode = ['pager', 'onepage'].includes(body.display_mode) ? body.display_mode : 'pager';
+    const surv = {
+      id: DB.seq.survey++, code, title,
+      description: String((body || {}).description || ''),
+      status: 'draft', displayMode: mode,
+      welcome: WELCOME_TEXT, consent: CONSENT_TEXT, finalText: FINAL_TEXT,
+      askGroup: !!body.ask_group,
+      groupHint: 'Введите код группы, выданный исследователем',
+      askCode: false, codeHint: '',
+      questions: [], versions: [], responses: []
+    };
+    DB.surveys.push(surv);
+    dbAudit(s.username, 'Создание анкеты', code);
+    saveDB();
+    return { ok: true, id: surv.id };
+  }
+
+  match = path.match(/^\/api\/admin\/surveys\/(\d+)$/);
+  if (match) {
+    const s = need('admin');
+    const surv = getSurveyById(match[1]);
+    if (!surv) throw failErr(404, 'Анкета не найдена');
+
+    if (m === 'GET') {
+      return { ok: true, survey: {
+        id: surv.id, code: surv.code, title: surv.title,
+        description: surv.description, status: surv.status,
+        display_mode: surv.displayMode,
+        draft_definition: defnOf(surv),
+        responses: surv.responses.length
+      }, versions: surv.versions.map(v => ({
+        id: v.id, version: v.version, published_at: v.publishedAt,
+        count: surv.responses.filter(r => r.versionId === v.id).length,
+        definition: v.snapshot
+      })) };
+    }
+    if (m === 'PUT') {
+      const title = String((body || {}).title || surv.title).trim();
+      if (!title) throw failErr(400, 'Название анкеты не может быть пустым');
+      surv.title = title;
+      surv.description = String((body || {}).description || surv.description);
+      surv.displayMode = ['pager', 'onepage'].includes(body.display_mode)
+        ? body.display_mode : surv.displayMode;
+      dbAudit(s.username, 'Изменение метаданных анкеты', surv.code);
+      saveDB();
+      return { ok: true };
+    }
+    if (m === 'DELETE') {
+      if (surv.responses.length)
+        throw failErr(400, 'Нельзя удалить анкету с собранными ответами — сначала закройте сбор');
+      DB.surveys = DB.surveys.filter(x => x.id !== surv.id);
+      dbAudit(s.username, 'Удаление анкеты', surv.code);
+      saveDB();
+      return { ok: true };
+    }
+  }
+
+  match = path.match(/^\/api\/admin\/surveys\/(\d+)\/definition$/);
+  if (m === 'PUT' && match) {
+    const s = need('admin');
+    const surv = getSurveyById(match[1]);
+    if (!surv) throw failErr(404, 'Анкета не найдена');
+    const defn = (body || {}).definition;
+    validateDefinition(defn);
+    surv.welcome = defn.welcome; surv.consent = defn.consent;
+    surv.finalText = defn.final_text;
+    surv.askGroup = !!defn.ask_group; surv.groupHint = defn.group_hint || '';
+    surv.askCode = !!defn.ask_code; surv.codeHint = defn.code_hint || '';
+    surv.questions = defn.questions;
+    dbAudit(s.username, 'Сохранение черновика анкеты',
+      `${surv.code}: ${defn.questions.length} вопрос(ов)`);
+    saveDB();
+    return { ok: true };
+  }
+
+  match = path.match(/^\/api\/admin\/surveys\/(\d+)\/(publish|close)$/);
+  if (m === 'POST' && match) {
+    const s = need('admin');
+    const surv = getSurveyById(match[1]);
+    if (!surv) throw failErr(404, 'Анкета не найдена');
+    if (match[2] === 'publish') {
+      if (!surv.questions.length)
+        throw failErr(400, 'Нельзя опубликовать анкету без вопросов');
+      const defn = defnOf(surv);
+      validateDefinition(defn);
+      const lastV = latestVersion(surv);
+      const ver = {
+        id: DB.seq.version++,
+        version: lastV ? lastV.version + 1 : 1,
+        publishedAt: nowStr(),
+        snapshot: JSON.parse(JSON.stringify(defn))
+      };
+      surv.versions.push(ver);
+      surv.status = 'active';
+      dbAudit(s.username, 'Публикация версии анкеты', `${surv.code} v${ver.version}`);
+      saveDB();
+      return { ok: true, version: ver.version };
+    } else {
+      surv.status = 'closed';
+      dbAudit(s.username, 'Закрытие сбора ответов', surv.code);
+      saveDB();
+      return { ok: true };
+    }
+  }
+
+  /* ---------- администратор: статистика ---------- */
+
+  const adminData = () => {
+    const s = getSurveyById(qs.survey_id);
+    if (!s) throw failErr(404, 'Анкета не найдена');
+    const includeTest = qs.include_test === '1';
+    let ver = qs.version_id ? s.versions.find(v => v.id === Number(qs.version_id)) : null;
+    if (!ver) ver = latestVersion(s);
+    const rows = s.responses
+      .filter(r => (!ver || r.versionId === ver.id) && (includeTest || !r.isTest));
+    return { s, ver, rows, includeTest };
+  };
+
+  if (m === 'GET' && path === '/api/admin/overview') {
+    need('admin');
+    const { s, ver, rows, includeTest } = adminData();
+    const versions = s.versions.map(v => ({
+      id: v.id, version: v.version, published_at: v.publishedAt,
+      count: s.responses.filter(r => r.versionId === v.id && (includeTest || !r.isTest)).length
+    }));
+    const ov = computeOverview(rows);
+    return { ok: true,
+      survey: { id: s.id, code: s.code, title: s.title, status: s.status },
+      versions, version_id: ver ? ver.id : null,
+      total: ov.total,
+      by_group: DB.groups.map(g => ({
+        id: g.id, code: g.code, name: g.name,
+        count: ov.by_group[String(g.id)] || 0 })),
+      by_date: ov.by_date,
+      first_response_at: ov.first_response_at,
+      last_response_at: ov.last_response_at,
+      incomplete: 0 };
+  }
+
+  if (m === 'GET' && path === '/api/admin/questions') {
+    need('admin');
+    const { s, ver, rows } = adminData();
+    if (!ver) return { ok: true,
+      survey: { id: s.id, code: s.code, title: s.title, version: 0 },
+      groups: DB.groups, total: 0, questions: [] };
+    const items = rows.map(r => ({ groupId: r.groupId, answers: r.answers }));
+    return { ok: true,
+      survey: { id: s.id, code: s.code, title: s.title, version: ver.version },
+      groups: DB.groups, total: items.length,
+      questions: computeSurveyStats(ver.snapshot.questions, items) };
+  }
+
+  if (m === 'GET' && path === '/api/admin/responses') {
+    need('admin');
+    const { ver, rows } = adminData();
+    return { ok: true, total: rows.length,
+      version: ver ? ver.version : 0,
+      responses: rows.map(r => {
+        const g = r.groupId ? getGroup(r.groupId) : null;
+        return { id: r.id, created_at: r.createdAt, group_id: r.groupId,
+          group_code: g ? g.code : null, group_name: g ? g.name : null,
+          respondent_code: r.code, is_test: r.isTest, answers: r.answers };
+      }) };
+  }
+
+  match = path.match(/^\/api\/admin\/responses\/(\d+)(\/test)?$/);
+  if (match) {
+    const s = need('admin');
+    let target = null, host = null;
+    DB.surveys.forEach(surv => surv.responses.forEach(r => {
+      if (r.id === Number(match[1])) { target = r; host = surv; }
+    }));
+    if (!target) throw failErr(404, 'Ответ не найден');
+    if (m === 'DELETE' && !match[2]) {
+      host.responses = host.responses.filter(r => r.id !== target.id);
+      dbAudit(s.username, 'Удаление ответа', `id=${target.id} (${host.code})`);
+      saveDB();
+      return { ok: true };
+    }
+    if (m === 'POST' && match[2] === '/test') {
+      target.isTest = target.isTest ? 0 : 1;
+      dbAudit(s.username, 'Переключение флага тестового ответа', `id=${target.id}`);
+      saveDB();
+      return { ok: true, is_test: target.isTest };
+    }
+  }
+
+  /* ---------- администратор: группы ---------- */
+
+  if (path === '/api/admin/groups') {
+    const s = need('admin');
+    if (m === 'GET') return { ok: true, groups: DB.groups };
+    if (m === 'POST') {
+      const code = String((body || {}).code || '').trim().toUpperCase();
+      const name = String((body || {}).name || '').trim();
+      if (!/^[A-ZА-ЯЁ0-9_-]{2,20}$/i.test(code))
+        throw failErr(400, 'Код группы: 2–20 символов');
+      if (!name) throw failErr(400, 'Укажите название группы');
+      if (DB.groups.some(g => g.code.toUpperCase() === code))
+        throw failErr(400, 'Группа с таким кодом уже существует');
+      const g = { id: DB.seq.group++, code, name };
+      DB.groups.push(g);
+      dbAudit(s.username, 'Создание группы', `${code} — ${name}`);
+      saveDB();
+      return { ok: true };
+    }
+  }
+
+  match = path.match(/^\/api\/admin\/groups\/(\d+)$/);
+  if (match) {
+    const s = need('admin');
+    const g = getGroup(match[1]);
+    if (!g) throw failErr(404, 'Группа не найдена');
+    if (m === 'PUT') {
+      const name = String((body || {}).name || g.name).trim();
+      if (!name) throw failErr(400, 'Название группы не может быть пустым');
+      g.name = name;
+      dbAudit(s.username, 'Переименование группы', `${g.code} — ${name}`);
+      saveDB();
+      return { ok: true };
+    }
+    if (m === 'DELETE') {
+      const cnt = DB.surveys.reduce((n, sv) =>
+        n + sv.responses.filter(r => r.groupId === g.id).length, 0);
+      if (cnt) throw failErr(400, `К группе привязано ${cnt} ответов — удаление запрещено`);
+      DB.groups = DB.groups.filter(x => x.id !== g.id);
+      dbAudit(s.username, 'Удаление группы', g.code);
+      saveDB();
+      return { ok: true };
+    }
+  }
+
+  /* ---------- администратор: настройки и журнал ---------- */
+
+  if (path === '/api/admin/settings') {
+    const s = need('admin');
+    if (m === 'GET') return { ok: true,
+      settings: {
+        site_title: DB.settings.siteTitle, site_goal: DB.settings.siteGoal,
+        site_voluntary: DB.settings.siteVoluntary,
+        site_confidentiality: DB.settings.siteConfidentiality
+      },
+      respondent_username: DB.users.respondent.username };
+    if (m === 'PUT') {
+      const b = body || {};
+      const title = String(b.site_title || '').trim();
+      if (!title) throw failErr(400, 'Название сайта не может быть пустым');
+      DB.settings.siteTitle = title;
+      DB.settings.siteGoal = String(b.site_goal || '');
+      DB.settings.siteVoluntary = String(b.site_voluntary || '');
+      DB.settings.siteConfidentiality = String(b.site_confidentiality || '');
+      dbAudit(s.username, 'Изменение настроек сайта', 'тексты главной страницы');
+      saveDB();
+      return { ok: true };
+    }
+  }
+
+  if (m === 'POST' && path === '/api/admin/password') {
+    const s = need('admin');
+    const current = String((body || {}).current || '');
+    const newPw = String((body || {}).new || '');
+    if (DB.users.admin.hash !== sha256hex(current))
+      throw failErr(400, 'Текущий пароль указан неверно');
+    if (newPw.length < 8)
+      throw failErr(400, 'Новый пароль должен содержать не менее 8 символов');
+    if (sha256hex(newPw) === DB.users.admin.hash)
+      throw failErr(400, 'Новый пароль совпадает с текущим');
+    DB.users.admin.hash = sha256hex(newPw);
+    DB.users.admin.mustChange = false;
+    dbAudit(s.username, 'Смена пароля администратора', '');
+    saveDB();
+    return { ok: true };
+  }
+
+  if (m === 'POST' && path === '/api/admin/respondent-password') {
+    const s = need('admin');
+    const newPw = String((body || {}).new || '');
+    if (newPw.length < 8)
+      throw failErr(400, 'Пароль должен содержать не менее 8 символов');
+    DB.users.respondent.hash = sha256hex(newPw);
+    dbAudit(s.username, 'Смена пароля респондентов', DB.users.respondent.username);
+    saveDB();
+    return { ok: true };
+  }
+
+  if (m === 'GET' && path === '/api/admin/audit') {
+    need('admin');
+    const limit = Math.min(Number(qs.limit || 200), 1000);
+    const entries = DB.audit.slice(-limit).reverse().map(e => ({
+      created_at: e.ts, actor: e.actor, action: e.action, details: e.details
+    }));
+    return { ok: true, entries };
+  }
+
+  throw failErr(404, 'Страница не найдена');
+}
+
+/* ------------------- B1. СОСТОЯНИЕ, ШАПКА, МАРШРУТИЗАТОР ------------------- */
+
+let me = { role: null, username: '', mustChange: false };
+const adminSel = { surveyId: null, versionId: null, includeTest: 0 };
+
+function renderTopbar(subtitle) {
+  const who = me.role
+    ? `<span>${esc(me.username)} · ${me.role === 'admin' ? 'администратор' : 'респондент'}</span>
+       <button class="btn btn-ghost btn-sm" id="btn-logout">Выйти</button>`
+    : '';
+  return `
+  <div class="topbar"><div class="container">
+    <div class="topbar-inner">
+      <h1 class="brand">${esc(subtitle || 'НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ ПЛАТФОРМА')}</h1>
+      <div class="who">${who}</div>
+    </div>
+  </div></div>`;
+}
+
+async function doLogout() {
+  try { await api('POST', '/api/logout'); } catch (e) { /* уже вышли */ }
+  me = { role: null, username: '' };
+  location.hash = '#/';
+  route();
+}
+
+function wireTopbar() {
+  const b = document.getElementById('btn-logout');
+  if (b) b.addEventListener('click', doLogout);
+}
+
+window.addEventListener('hashchange', route);
+
+async function route() {
+  const h = (location.hash || '#/').slice(1);
+  try {
+    if (h === '/' || h === '') {
+      if (me.role === 'respondent') return await viewWelcome();
+      if (me.role === 'admin') { location.hash = '#/admin/dashboard'; return; }
+      return await viewLogin();
+    }
+    if (h === '/logout') return await doLogout();
+    if (h.startsWith('/survey/')) return await viewSurvey(h.split('/')[2]);
+    if (h.startsWith('/admin')) {
+      if (me.role !== 'admin') { location.hash = '#/'; return; }
+      return await viewAdmin(h);
+    }
+    location.hash = '#/';
+  } catch (err) {
+    if (err && err.status === 401) { me = { role: null, username: '' }; location.hash = '#/'; return; }
+    app().innerHTML = renderTopbar() +
+      `<div class="container"><div class="card alert alert-err">${esc(detailMsg(err))}</div></div>`;
+    wireTopbar();
+  }
+}
+
+/* ------------------- ГЛАВНАЯ: ВХОД ------------------- */
+
+async function viewLogin() {
+  const info = await api('GET', '/api/site-info');
+  app().innerHTML = `
+  ${renderTopbar()}
+  <div class="container">
+    <h2 class="hero-title">${esc(info.title)}</h2>
+    <p class="hero-sub">${esc(info.goal)}</p>
+    <div class="info-block">
+      <h3>Добровольность участия</h3>
+      <p>${esc(info.voluntary)}</p>
+    </div>
+    <div class="info-block">
+      <h3>Конфиденциальность</h3>
+      <p>${esc(info.confidentiality)}</p>
+    </div>
+    <div class="card login-card">
+      <h3>Вход для участников исследования</h3>
+      <div id="login-alert"></div>
+      <form id="login-form">
+        <label class="field"><span>Логин</span>
+          <input type="text" id="login-user" autocomplete="username" required>
+        </label>
+        <label class="field"><span>Пароль</span>
+          <input type="password" id="login-pass" autocomplete="current-password" required>
+        </label>
+        <div class="btn-row">
+          <button type="submit" class="btn btn-primary btn-block" id="login-btn">Войти</button>
+        </div>
+      </form>
+      <p class="muted small center" style="margin-top:14px">
+        Логин и пароль выдаются организатором исследования.<br>
+        Персональные данные участников не собираются.
+      </p>
+    </div>
+    <div class="footer-note">Автономная версия платформы: все данные сохраняются
+      в этом браузере · для централизованного сбора ответов с разных устройств
+      используйте серверную версию</div>
+  </div>`;
+  wireTopbar();
+
+  document.getElementById('login-form').addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = document.getElementById('login-btn');
+    btn.disabled = true; btn.textContent = 'Проверка…';
+    try {
+      const r = await api('POST', '/api/login', {
+        username: document.getElementById('login-user').value.trim(),
+        password: document.getElementById('login-pass').value
+      });
+      me = { role: r.role, username: r.username, mustChange: !!r.must_change };
+      if (r.role === 'admin' && r.must_change) location.hash = '#/admin/password';
+      else if (r.role === 'admin') location.hash = '#/admin/dashboard';
+      else location.hash = '#/';
+      route();
+    } catch (err) {
+      btn.disabled = false; btn.textContent = 'Войти';
+      document.getElementById('login-alert').innerHTML =
+        `<div class="alert alert-err">${esc(detailMsg(err))}</div>`;
+    }
+  });
+}
+
+/* ------------------- ПРИВЕТСТВИЕ РЕСПОНДЕНТА ------------------- */
+
+async function viewWelcome() {
+  const r = await api('GET', '/api/surveys');
+  const cards = (r.surveys || []).map(s => `
+    <div class="card">
+      <h2>${esc(s.title)}</h2>
+      <p class="muted">${esc(s.description || '')}</p>
+      <div class="btn-row"><a class="btn btn-primary" href="#/survey/${esc(s.code)}">Пройти анкетирование</a></div>
+    </div>`).join('');
+  app().innerHTML = `
+  ${renderTopbar()}
+  <div class="container">
+    <div class="card">
+      <h2>Уважаемый участник исследования!</h2>
+      <p>Вы вошли в систему как участник научного анкетирования. Ниже перечислены
+      доступные Вам анкеты.</p>
+      <p class="muted small">Как заполнять анкету: отвечайте на вопросы, выбирая варианты,
+      которые наиболее полно отражают Ваше мнение. Вопросы, отмеченные красной
+      звёздочкой&nbsp;<span class="req">*</span>, требуют обязательного ответа. Прогресс
+      заполнения отображается сверху страницы. Если Вы случайно закроете страницу,
+      заполненные ответы сохранятся в черновике этого браузера — при повторном входе
+      их можно продолжить.</p>
+    </div>
+    ${cards || '<div class="card alert alert-warn">Активных анкет сейчас нет. Загляните позже.</div>'}
+    <div class="footer-note">Участие добровольное · ответы анонимны и обрабатываются в обобщённом виде</div>
+  </div>`;
+  wireTopbar();
+}
+
+/* ------------------- ПРОХОЖДЕНИЕ АНКЕТЫ ------------------- */
+
+let S = null;   // состояние текущей анкеты
+
+async function viewSurvey(code) {
+  if (me.role !== 'respondent') { location.hash = '#/'; return; }
+  const data = await api('GET', '/api/survey/' + encodeURIComponent(code));
+  S = {
+    data, answers: {}, page: 0, groupCode: '', respCode: '',
+    submitting: false, preview: false
+  };
+  try {
+    const draft = JSON.parse(localStorage.getItem('draft_' + code) || 'null');
+    if (draft && Object.keys(draft.answers || {}).length) {
+      S.draft = draft;
+    }
+  } catch (e) { /* повреждённый черновик игнорируем */ }
+  renderConsentScreen();
+}
+
+function draftKey() { return 'draft_' + S.data.survey.code; }
+
+function saveDraft() {
+  if (S.preview) return;
+  try {
+    localStorage.setItem(draftKey(), JSON.stringify({
+      answers: S.answers, group: S.groupCode, code: S.respCode,
+      savedAt: nowStr()
+    }));
+  } catch (e) { /* приватный режим — без черновика */ }
+}
+
+/* ---- экран приветствия и согласия ---- */
+
+function renderConsentScreen() {
+  const d = S.data, def = d.definition;
+  if (S.draft) {
+    app().innerHTML = renderTopbar() + `
+    <div class="container">
+      <div class="card">
+        <h2>${esc(d.survey.title)}</h2>
+        <div class="alert alert-warn">Обнаружен незавершённый черновик этой анкеты,
+        сохранённый ${esc(fmtDT(S.draft.savedAt || '')) || 'ранее'} в этом браузере.
+        Продолжить заполнение?</div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="draft-continue">Продолжить черновик</button>
+          <button class="btn btn-ghost" id="draft-fresh">Начать заново</button>
+        </div>
+      </div>
+    </div>`;
+    wireTopbar();
+    document.getElementById('draft-continue').addEventListener('click', () => {
+      S.answers = S.draft.answers || {};
+      S.groupCode = S.draft.group || '';
+      S.respCode = S.draft.code || '';
+      S.draft = null;
+      renderConsentScreen();
+    });
+    document.getElementById('draft-fresh').addEventListener('click', () => {
+      localStorage.removeItem(draftKey());
+      S.draft = null; S.answers = {}; S.groupCode = ''; S.respCode = '';
+      renderConsentScreen();
+    });
+    return;
+  }
+
+  const paragraphs = String(def.welcome || '').split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('');
+  app().innerHTML = renderTopbar() + `
+  <div class="container">
+    <div class="card">
+      <h2>${esc(d.survey.title)}</h2>
+      ${d.survey.description ? `<p class="muted">${esc(d.survey.description)}</p>` : ''}
+      <div>${paragraphs}</div>
+    </div>
+    <div class="card">
+      <h3>Согласие на обработку ответов</h3>
+      <label class="check-row" style="display:flex;gap:12px;align-items:flex-start;margin:8px 0">
+        <input type="checkbox" id="consent-box" style="width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--primary)">
+        <span>${esc(def.consent || 'Я даю согласие на обработку моих ответов в обобщённом виде в научных целях.')}</span>
+      </label>
+      ${def.ask_group ? `
+      <label class="field"><span>Код группы участника</span>
+        <input type="text" id="group-input" placeholder="${esc(def.group_hint || 'Код группы, выданный исследователем')}" value="${esc(S.groupCode)}">
+      </label>` : ''}
+      ${def.ask_code ? `
+      <label class="field"><span>Анонимный код (если вы его получили)</span>
+        <input type="text" id="respcode-input" placeholder="${esc(def.code_hint || '')}" value="${esc(S.respCode)}">
+      </label>` : ''}
+      <div id="consent-error"></div>
+      <div class="btn-row">
+        <button class="btn btn-primary btn-lg" id="btn-start" disabled>Перейти к вопросам</button>
+      </div>
+    </div>
+    <div class="footer-note">Отвечайте, выбирая варианты, наиболее полно отражающие Ваше мнение</div>
+  </div>`;
+  wireTopbar();
+
+  const box = document.getElementById('consent-box');
+  const btn = document.getElementById('btn-start');
+  box.addEventListener('change', () => { btn.disabled = !box.checked; });
+  if (def.ask_group) {
+    document.getElementById('group-input').addEventListener('input', e => {
+      S.groupCode = e.target.value;
+    });
+  }
+  if (def.ask_code) {
+    document.getElementById('respcode-input').addEventListener('input', e => {
+      S.respCode = e.target.value;
+    });
+  }
+  btn.addEventListener('click', () => { saveDraft(); renderForm(); });
+}
+
+/* ---- форма вопросов ---- */
+
+function renderForm() {
+  const d = S.data, def = d.definition, qs = def.questions || [];
+  S.mode = def.display_mode || d.survey.display_mode || 'pager';
+  app().innerHTML = renderTopbar() + `
+  <div class="container">
+    <div class="card" style="padding-bottom:14px">
+      <h2 style="margin-bottom:4px">${esc(d.survey.title)}</h2>
+      <div class="progress-wrap" style="position:static;padding:6px 0 0">
+        <div class="progress-line"><i id="pg-fill" style="width:0%"></i></div>
+        <div class="progress-text">
+          <span id="pg-label">Заполнено: 0 %</span>
+          <span id="pg-page"></span>
+        </div>
+      </div>
+    </div>
+    <div id="qarea"></div>
+    <div id="qnav"></div>
+  </div>`;
+  wireTopbar();
+  if (S.mode === 'onepage') {
+    document.getElementById('qarea').innerHTML = qs.map((q, i) => qBlock(q, i)).join('');
+    document.getElementById('qnav').innerHTML = `
+      <div class="nav-row">
+        <button class="btn btn-ghost" id="btn-cancel">Прервать</button>
+        <span class="spacer"></span>
+        <button class="btn btn-primary btn-lg" id="btn-finish">Завершить и отправить</button>
+      </div>`;
+    document.getElementById('btn-finish').addEventListener('click', tryFinish);
+    document.getElementById('btn-cancel').addEventListener('click', () => {
+      if (confirm('Прервать заполнение? Ответы сохранятся в черновике этого браузера.'))
+        location.hash = '#/';
+    });
+  } else {
+    renderPagerPage();
+  }
+  qs.forEach(q => wireQuestion(q));
+  updateProgress();
+}
+
+function renderPagerPage() {
+  const qs = S.data.definition.questions;
+  const i = S.page;
+  document.getElementById('qarea').innerHTML = qBlock(qs[i], i);
+  const last = i === qs.length - 1;
+  document.getElementById('qnav').innerHTML = `
+    <div class="nav-row">
+      <button class="btn btn-ghost" id="pg-prev" ${i === 0 ? 'disabled' : ''}>← Назад</button>
+      <span class="spacer"></span>
+      <button class="btn ${last ? 'btn-primary btn-lg' : ''}" id="pg-next">${last ? 'Завершить и отправить' : 'Далее →'}</button>
+    </div>`;
+  wireQuestion(qs[i]);
+  const next = document.getElementById('pg-next');
+  next.addEventListener('click', () => {
+    const err = validateQ(qs[i]);
+    if (err) { markInvalid(qs[i], err); return; }
+    if (S.page < qs.length - 1) {
+      S.page++;
+      renderPagerPage();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      tryFinish();
+    }
+  });
+  const prev = document.getElementById('pg-prev');
+  if (prev) prev.addEventListener('click', () => {
+    if (S.page > 0) {
+      S.page--;
+      renderPagerPage();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  });
+}
+
+/* ---- карточка вопроса ---- */
+
+function qBlock(q, i) {
+  const req = q.required ? '<span class="req">*</span>' : '';
+  return `
+  <div class="q-block" id="qb_${esc(q.id)}">
+    <p class="q-title"><span class="muted">${i + 1}.</span> ${esc(q.title)}${req}</p>
+    ${q.help ? `<p class="q-help">${esc(q.help)}</p>` : ''}
+    <div class="q-error-slot"></div>
+    ${qBody(q)}
+  </div>`;
+}
+
+function qBody(q) {
+  switch (q.type) {
+    case 'single': return (q.options || []).map(o => `
+      <label class="opt" data-q="${esc(q.id)}" data-code="${esc(o.code)}">
+        <input type="radio" name="${esc(q.id)}" value="${esc(o.code)}">
+        <span class="opt-text">${esc(o.text)}</span>
+      </label>`).join('');
+    case 'multi': return (q.options || []).map(o => `
+      <label class="opt" data-q="${esc(q.id)}" data-code="${esc(o.code)}">
+        <input type="checkbox" name="${esc(q.id)}" value="${esc(o.code)}">
+        <span class="opt-text">${esc(o.text)}</span>
+      </label>`).join('');
+    case 'yesno': return `
+      <div class="scale-row" data-q="${esc(q.id)}">
+        <button type="button" class="scale-btn" data-v="yes">Да</button>
+        <button type="button" class="scale-btn" data-v="no">Нет</button>
+      </div>`;
+    case 'scale': {
+      const sc = q.scale || { min: 1, max: 5 };
+      const btns = [];
+      for (let v = sc.min; v <= sc.max; v++) btns.push(v);
+      const lbl = v => (sc.labels && sc.labels[v]) ? sc.labels[v] : '';
+      return `
+      <div class="scale-row" data-q="${esc(q.id)}">
+        ${btns.map(v => `<button type="button" class="scale-btn" data-v="${v}">${v}</button>`).join('')}
+      </div>
+      ${sc.labels ? `<div class="scale-ends"><span>${esc(lbl(sc.min))}</span><span>${esc(lbl(sc.max))}</span></div>` : ''}`;
+    }
+    case 'numeric': {
+      const n = q.numeric || {};
+      return `
+      <label class="field" style="max-width:340px;margin:0">
+        <span>${esc(n.unit ? 'Ответ (в ' + esc(n.unit) + ')' : 'Ответ')}</span>
+        <input type="number" inputmode="decimal" data-q="${esc(q.id)}"
+          ${n.min != null ? `min="${n.min}"` : ''} ${n.max != null ? `max="${n.max}"` : ''}
+          placeholder="${n.min != null ? esc(n.min) : ''}–${n.max != null ? esc(n.max) : ''}">
+      </label>`;
+    }
+    case 'open': return `
+      <textarea data-q="${esc(q.id)}" placeholder="Ваш ответ (свободная форма)"></textarea>`;
+    case 'short': return `
+      <label class="field" style="margin:0"><input type="text" data-q="${esc(q.id)}" maxlength="300" placeholder="Краткий ответ"></label>`;
+    case 'rank': return `
+      <div class="rank-area" data-q="${esc(q.id)}"></div>
+      <p class="muted small" style="margin:6px 0 0">Расставьте факторы по местам кнопками
+      ↑ и ↓. Место 1 — наиболее значимый.</p>`;
+    case 'matrix': {
+      const sc = q.scale || { min: 1, max: 5 };
+      const headCells = [];
+      for (let v = sc.min; v <= sc.max; v++) {
+        const l = sc.labels && sc.labels[v] ? sc.labels[v] : String(v);
+        headCells.push(`<th class="matrix-cell">${esc(l.length > 14 ? String(v) : l)}</th>`);
+      }
+      const rows = (q.rows || []).map(r => `
+        <tr data-row="${esc(r.code)}">
+          <td>${esc(r.text)}</td>
+          ${Array.from({ length: sc.max - sc.min + 1 }, (_, k) => k + sc.min)
+            .map(v => `<td class="matrix-cell"><input type="radio" name="mx_${esc(q.id)}_${esc(r.code)}" value="${v}"></td>`).join('')}
+        </tr>`).join('');
+      return `
+      <div class="table-wrap"><table>
+        <thead><tr><th>Утверждение</th>${headCells.join('')}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>`;
+    }
+    default: return '';
+  }
+}
+
+/* ---- обработчики вопросов ---- */
+
+function wireQuestion(q) {
+  const root = document.getElementById('qb_' + q.id);
+  if (!root) return;
+
+  if (q.type === 'single' || q.type === 'multi') {
+    root.querySelectorAll('.opt').forEach(opt => {
+      const input = opt.querySelector('input');
+      const code = opt.dataset.code;
+      if (q.type === 'single' && S.answers[q.id] && S.answers[q.id].code === code) {
+        input.checked = true; opt.classList.add('checked');
+      }
+      if (q.type === 'multi' && (S.answers[q.id] || []).some(a => a.code === code)) {
+        input.checked = true; opt.classList.add('checked');
+      }
+      input.addEventListener('change', () => {
+        if (q.type === 'single') {
+          S.answers[q.id] = { code, text: opt.querySelector('.opt-text').textContent };
+          root.querySelectorAll('.opt').forEach(o => o.classList.remove('checked'));
+        } else {
+          const cur = S.answers[q.id] || [];
+          const idx = cur.findIndex(a => a.code === code);
+          if (input.checked) {
+            if (idx < 0) cur.push({ code, text: opt.querySelector('.opt-text').textContent });
+          } else if (idx >= 0) cur.splice(idx, 1);
+          S.answers[q.id] = cur;
+        }
+        opt.classList.toggle('checked', input.checked);
+        clearInvalid(q.id);
+        saveDraft(); updateProgress();
+      });
+    });
+  }
+
+  if (q.type === 'yesno' || q.type === 'scale') {
+    const row = root.querySelector('.scale-row');
+    row.querySelectorAll('.scale-btn').forEach(btn => {
+      const v = btn.dataset.v;
+      const sel = q.type === 'yesno' ? S.answers[q.id] === v
+        : S.answers[q.id] === Number(v);
+      if (sel) btn.classList.add('checked');
+      btn.addEventListener('click', () => {
+        S.answers[q.id] = q.type === 'yesno' ? v : Number(v);
+        row.querySelectorAll('.scale-btn').forEach(b => b.classList.remove('checked'));
+        btn.classList.add('checked');
+        clearInvalid(q.id);
+        saveDraft(); updateProgress();
+      });
+    });
+  }
+
+  if (q.type === 'numeric') {
+    const input = root.querySelector('input[type=number]');
+    if (S.answers[q.id] != null) input.value = S.answers[q.id];
+    input.addEventListener('input', () => {
+      const v = input.value.trim();
+      S.answers[q.id] = v === '' ? undefined : Number(v);
+      clearInvalid(q.id);
+      saveDraft(); updateProgress();
+    });
+  }
+
+  if (q.type === 'open' || q.type === 'short') {
+    const input = root.querySelector('textarea, input[type=text]');
+    if (S.answers[q.id]) input.value = S.answers[q.id];
+    input.addEventListener('input', () => {
+      S.answers[q.id] = input.value;
+      clearInvalid(q.id);
+      saveDraft(); updateProgress();
+    });
+  }
+
+  if (q.type === 'rank') wireRank(q);
+  if (q.type === 'matrix') {
+    root.querySelectorAll('tr[data-row]').forEach(tr => {
+      const rc = tr.dataset.row;
+      const saved = S.answers[q.id] && S.answers[q.id][rc];
+      if (saved != null) {
+        const r = tr.querySelector(`input[value="${saved}"]`);
+        if (r) r.checked = true;
+      }
+      tr.querySelectorAll('input').forEach(radio => {
+        radio.addEventListener('change', () => {
+          S.answers[q.id] = S.answers[q.id] || {};
+          S.answers[q.id][rc] = Number(radio.value);
+          clearInvalid(q.id);
+          saveDraft(); updateProgress();
+        });
+      });
+    });
+  }
+}
+
+function wireRank(q) {
+  const area = document.querySelector(`#qb_${q.id} .rank-area`);
+  const opts = (q.options || []);
+  const renderRank = () => {
+    const cur = (S.answers[q.id] && S.answers[q.id].length) ? S.answers[q.id]
+      : opts.map(o => ({ ...o }));
+    S.answers[q.id] = cur;
+    area.innerHTML = cur.map((it, idx) => `
+      <div class="rank-item" data-code="${esc(it.code)}">
+        <span class="pos">${idx + 1}</span>
+        <span class="rk-text">${esc(it.text)}</span>
+        <span class="rk-btns">
+          <button type="button" class="rk-btn" data-act="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
+          <button type="button" class="rk-btn" data-act="down" ${idx === cur.length - 1 ? 'disabled' : ''}>↓</button>
+        </span>
+      </div>`).join('');
+    area.querySelectorAll('.rk-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        const item = b.closest('.rank-item');
+        const from = cur.findIndex(x => x.code === item.dataset.code);
+        const to = b.dataset.act === 'up' ? from - 1 : from + 1;
+        if (to < 0 || to >= cur.length) return;
+        [cur[from], cur[to]] = [cur[to], cur[from]];
+        clearInvalid(q.id);
+        saveDraft(); renderRank();
+      });
+    });
+  };
+  renderRank();
+}
+
+/* ---- проверка обязательных вопросов ---- */
+
+function validateQ(q) {
+  const v = S.answers[q.id];
+  if (q.type === 'single') return q.required && !(v && v.code) ? 'Выберите один вариант' : null;
+  if (q.type === 'multi') return q.required && !(v && v.length) ? 'Выберите хотя бы один вариант' : null;
+  if (q.type === 'yesno') return q.required && v !== 'yes' && v !== 'no' ? 'Выберите «Да» или «Нет»' : null;
+  if (q.type === 'scale') return q.required && typeof v !== 'number' ? 'Укажите значение шкалы' : null;
+  if (q.type === 'numeric') {
+    if (v == null || v === '' || isNaN(v)) return q.required ? 'Введите число' : null;
+    const n = q.numeric || {};
+    if (n.min != null && v < n.min || n.max != null && v > n.max)
+      return `Число должно быть от ${n.min} до ${n.max}`;
+    return null;
+  }
+  if (q.type === 'open' || q.type === 'short')
+    return q.required && !(v && String(v).trim()) ? 'Введите ответ' : null;
+  if (q.type === 'rank') {
+    if (!q.required) return null;
+    const codes = (q.options || []).map(o => o.code).sort().join(',');
+    const got = (v || []).map(x => x.code).sort().join(',');
+    return codes === got ? null : 'Расставьте все варианты по местам';
+  }
+  if (q.type === 'matrix') {
+    if (!q.required) return null;
+    const need = (q.rows || []).length;
+    return (v && Object.keys(v).length === need) ? null : 'Отметьте ответ в каждой строке';
+  }
+  return null;
+}
+
+function markInvalid(q, msg) {
+  const root = document.getElementById('qb_' + q.id);
+  if (!root) return;
+  root.classList.add('invalid');
+  root.querySelector('.q-error-slot').innerHTML =
+    `<div class="alert alert-err" style="margin:8px 0">${esc(msg)}</div>`;
+}
+
+function clearInvalid(qid) {
+  const root = document.getElementById('qb_' + qid);
+  if (root) {
+    root.classList.remove('invalid');
+    root.querySelector('.q-error-slot').innerHTML = '';
+  }
+}
+
+function updateProgress() {
+  const qs = S.data.definition.questions;
+  const answered = qs.filter(q => {
+    const v = S.answers[q.id];
+    if (v == null) return false;
+    if (Array.isArray(v)) return v.length > 0;
+    if (typeof v === 'object') return Object.keys(v).length > 0;
+    return String(v).trim() !== '';
+  }).length;
+  const pct = qs.length ? Math.round(answered / qs.length * 100) : 0;
+  const fill = document.getElementById('pg-fill');
+  if (fill) fill.style.width = pct + '%';
+  const lbl = document.getElementById('pg-label');
+  if (lbl) lbl.textContent = `Заполнено: ${pct} % (${answered} из ${qs.length})`;
+  const pg = document.getElementById('pg-page');
+  if (pg) {
+    if (S.mode === 'pager') pg.textContent = `Вопрос ${S.page + 1} из ${qs.length}`;
+    else pg.textContent = `Всего вопросов: ${qs.length}`;
+  }
+}
+
+/* ---- завершение и отправка ---- */
+
+function tryFinish() {
+  const qs = S.data.definition.questions;
+  const missing = [];
+  qs.forEach(q => {
+    const err = validateQ(q);
+    if (err) { markInvalid(q, err); missing.push(q); }
+  });
+  if (missing.length) {
+    missing[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast('Заполните обязательные вопросы', 'err');
+    return;
+  }
+  const modal = openModal(`
+    <h3>Отправить анкету?</h3>
+    <p>Отвечено на ${qs.length} вопрос(ов) анкеты
+    «${esc(S.data.survey.title)}».</p>
+    <p class="muted small">После отправки изменить ответы будет нельзя.
+    Нажимая «Отправить», Вы подтверждаете согласие на обработку ответов.</p>
+    <div class="btn-row">
+      <button class="btn btn-ghost" id="m-cancel">Отмена</button>
+      <span class="spacer"></span>
+      <button class="btn btn-primary" id="m-send">Отправить</button>
+    </div>`);
+  modal.querySelector('#m-cancel').addEventListener('click', closeModal);
+  modal.querySelector('#m-send').addEventListener('click', doSubmit);
+}
+
+async function doSubmit() {
+  if (S.submitting) return;            // защита от двойного нажатия
+  S.submitting = true;
+  const btn = document.getElementById('m-send');
+  if (btn) { btn.disabled = true; btn.textContent = 'Отправка…'; }
+  const clean = {};
+  Object.keys(S.answers).forEach(k => {
+    if (S.answers[k] !== undefined) clean[k] = S.answers[k];
+  });
+  try {
+    const r = await api('POST', '/api/survey/' + encodeURIComponent(S.data.survey.code) + '/submit', {
+      answers: clean,
+      group_code: S.groupCode,
+      respondent_code: S.respCode,
+      consent: true,
+      submit_token: S.data.submit_token
+    });
+    closeModal();
+    try { localStorage.removeItem(draftKey()); } catch (e) { }
+    renderSuccess(r.response_id, r.created_at);
+  } catch (err) {
+    S.submitting = false;
+    closeModal();
+    if (err.status === 409) {
+      renderAlreadySent();
+    } else if (err.status === 400 && err.detail && err.detail.errors) {
+      Object.entries(err.detail.errors).forEach(([qid, msg]) => {
+        const q = S.data.definition.questions.find(x => x.id === qid);
+        if (q) markInvalid(q, msg); else toast(msg, 'err');
+      });
+      toast(err.detail.message || 'Заполните обязательные вопросы', 'err');
+    } else {
+      toast(detailMsg(err), 'err');
+    }
+  }
+}
+
+function renderSuccess(id, ts) {
+  const def = S.data.definition;
+  app().innerHTML = renderTopbar() + `
+  <div class="container">
+    <div class="card center" style="padding:40px 20px">
+      <div style="font-size:56px">✅</div>
+      <h2>Анкета сохранена</h2>
+      ${String(def.final_text || '').split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}
+      <p class="muted">Номер Вашей анкеты: <b>№ ${esc(id)}</b><br>
+      Дата и время отправки: ${esc(fmtDT(ts))}</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-ghost" href="#/">На главную</a>
+        <button class="btn btn-primary" id="btn-exit">Выйти из системы</button>
+      </div>
+    </div>
+  </div>`;
+  wireTopbar();
+  document.getElementById('btn-exit').addEventListener('click', doLogout);
+}
+
+function renderAlreadySent() {
+  app().innerHTML = renderTopbar() + `
+  <div class="container">
+    <div class="card center" style="padding:40px 20px">
+      <div style="font-size:56px">ℹ️</div>
+      <h2>Эта анкета уже была отправлена</h2>
+      <p class="muted">Повторная отправка не требуется — ответы сохранены
+      в базе данных исследования.</p>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-ghost" href="#/">На главную</a>
+      </div>
+    </div>
+  </div>`;
+  wireTopbar();
+}
+
+/* ------------------- B2. ДИАГРАММЫ (SVG, без внешних библиотек) ------------------- */
+
+const PALETTE = ['#1a4b8c', '#2f9e6e', '#d97706', '#b3261e', '#7c5cd6',
+  '#0e8ba8', '#c2579c', '#5c6b80', '#8a6d3b', '#365b8f'];
+const FONT = 'Segoe UI, Arial, sans-serif';
+
+function fmtPct(p) { return (p == null ? '—' : Number(p).toFixed(1).replace('.', ',')) + ' %'; }
+
+function trunc(s, n) {
+  s = String(s == null ? '' : s);
+  return s.length > n ? s.slice(0, n - 1) + '…' : s;
+}
+
+function svgText(x, y, text, opts) {
+  const o = opts || {};
+  return `<text x="${x}" y="${y}" font-family="${FONT}" font-size="${o.size || 13}"
+    ${o.fill ? `fill="${o.fill}"` : 'fill="#1c2430"'} ${o.anchor ? `text-anchor="${o.anchor}"` : ''}
+    ${o.weight ? `font-weight="${o.weight}"` : ''}>${esc(text)}</text>`;
+}
+
+/* Горизонтальные столбцы: частоты вариантов */
+function svgBarH(items) {
+  const W = 780, rowH = 46, labelW = 330, valW = 150;
+  const H = items.length * rowH + 6;
+  const max = Math.max(1, ...items.map(i => i.count));
+  const barW = W - labelW - valW;
+  let out = '';
+  items.forEach((it, i) => {
+    const y = i * rowH;
+    out += svgText(0, y + 28, trunc(it.label, 46), { size: 13.5 });
+    out += `<rect x="${labelW}" y="${y + 8}" width="${Math.max(2, it.count / max * barW)}"
+      height="24" rx="4" fill="${PALETTE[i % PALETTE.length]}" opacity="0.92"/>`;
+    out += svgText(labelW + 10, y + 26, `${it.count}  (${fmtPct(it.pct)})`,
+      { size: 13, fill: '#fff', weight: 700 });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+/* Круговая (кольцевая) диаграмма */
+function svgPie(items, n) {
+  const W = 780, H = Math.max(240, items.length * 30 + 40);
+  const cx = 130, cy = H / 2, r = 95, ir = 55;
+  const total = items.reduce((s, i) => s + i.count, 0) || 1;
+  let a0 = -Math.PI / 2, out = '';
+  items.forEach((it, i) => {
+    if (!it.count) return;
+    const a1 = a0 + it.count / total * Math.PI * 2;
+    const large = a1 - a0 > Math.PI ? 1 : 0;
+    const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
+    const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+    const xi1 = cx + ir * Math.cos(a1), yi1 = cy + ir * Math.sin(a1);
+    const xi0 = cx + ir * Math.cos(a0), yi0 = cy + ir * Math.sin(a0);
+    out += `<path d="M${x0},${y0} A${r},${r} 0 ${large} 1 ${x1},${y1}
+      L${xi1},${yi1} A${ir},${ir} 0 ${large} 0 ${xi0},${yi0} Z"
+      fill="${PALETTE[i % PALETTE.length]}" opacity="0.92"/>`;
+    a0 = a1;
+  });
+  out += svgText(cx, cy - 4, 'Всего', { size: 13, fill: '#5c6b80', anchor: 'middle' });
+  out += svgText(cx, cy + 18, String(n), { size: 20, anchor: 'middle', weight: 700 });
+  items.forEach((it, i) => {
+    const ly = 28 + i * 30;
+    out += `<rect x="270" y="${ly - 14}" width="13" height="13" rx="3"
+      fill="${PALETTE[i % PALETTE.length]}"/>`;
+    out += svgText(292, ly - 3, trunc(it.label, 44), { size: 13.5 });
+    out += svgText(292, ly + 13, `${it.count} чел. · ${fmtPct(it.pct)}`,
+      { size: 12.5, fill: '#5c6b80' });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+/* Линейный график динамики по дням */
+function svgLine(byDate) {
+  const entries = Object.entries(byDate || {}).sort((a, b) => a[0] < b[0] ? -1 : 1);
+  const W = 780, H = 270, padL = 46, padR = 16, padT = 18, padB = 44;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const max = Math.max(1, ...entries.map(e => e[1]));
+  let out = '';
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + ph - ph * g / 4;
+    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"
+      stroke="#e2e8f2" stroke-width="1"/>`;
+    out += svgText(padL - 8, y + 4, String(Math.round(max * g / 4)),
+      { size: 12, fill: '#5c6b80', anchor: 'end' });
+  }
+  const n = entries.length || 1;
+  const px = i => padL + (n === 1 ? pw / 2 : pw * i / (n - 1));
+  const py = v => padT + ph - v / max * ph;
+  out += `<polyline fill="none" stroke="#1a4b8c" stroke-width="2.5"
+    points="${entries.map((e, i) => px(i) + ',' + py(e[1])).join(' ')}"/>`;
+  entries.forEach((e, i) => {
+    out += `<circle cx="${px(i)}" cy="${py(e[1])}" r="4" fill="#1a4b8c"/>`;
+    if (n <= 14 || i % Math.ceil(n / 12) === 0) {
+      const d = e[0].split('-').reverse();
+      out += svgText(px(i), H - 24, `${d[0]}.${d[1]}`,
+        { size: 11.5, fill: '#5c6b80', anchor: 'middle' });
+    }
+    if (max <= 12 || i % Math.ceil(n / 10) === 0)
+      out += svgText(px(i), py(e[1]) - 9, String(e[1]),
+        { size: 11.5, anchor: 'middle', fill: '#12365f', weight: 700 });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+/* Сгруппированные столбцы: сравнение групп (по вариантам) */
+function svgGrouped(labels, series) {
+  const W = 780, H = 330, padL = 46, padR = 12, padT = 26, padB = 56;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const max = Math.max(1, ...series.flatMap(s => s.values.map(v => v.count)));
+  let out = '';
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + ph - ph * g / 4;
+    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}"
+      stroke="#e2e8f2" stroke-width="1"/>`;
+    out += svgText(padL - 8, y + 4, String(Math.round(max * g / 4)),
+      { size: 12, fill: '#5c6b80', anchor: 'end' });
+  }
+  const gw = pw / labels.length;
+  const bw = Math.min(30, (gw * 0.72) / series.length);
+  labels.forEach((lab, li) => {
+    series.forEach((s, si) => {
+      const v = s.values[li];
+      const h = v.count / max * ph;
+      const x = padL + gw * li + gw / 2 - (bw * series.length) / 2 + bw * si;
+      out += `<rect x="${x}" y="${padT + ph - h}" width="${bw - 2}" height="${Math.max(1, h)}"
+        rx="3" fill="${s.color}" opacity="0.92"/>`;
+      out += svgText(x + bw / 2 - 1, padT + ph - h - 5,
+        v.count ? String(v.count) : '', { size: 10.5, anchor: 'middle' });
+    });
+    out += svgText(padL + gw * li + gw / 2, H - 36, trunc(lab, 16),
+      { size: 11.5, anchor: 'middle', fill: '#1c2430' });
+    const parts = series.map(s => fmtPct(s.values[li].pct).replace(' %', ''));
+    out += svgText(padL + gw * li + gw / 2, H - 20, parts.join(' / ') + ' %',
+      { size: 10.5, anchor: 'middle', fill: '#5c6b80' });
+  });
+  series.forEach((s, i) => {
+    out += `<rect x="${padL + i * 190}" y="6" width="12" height="12" rx="3" fill="${s.color}"/>`;
+    out += svgText(padL + i * 190 + 18, 16, trunc(s.name, 24), { size: 12.5 });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+/* Гистограмма числового ряда */
+function svgHist(values, unit) {
+  const vs = values.filter(v => typeof v === 'number');
+  if (!vs.length) return '<p class="muted">Нет данных</p>';
+  const min = Math.min(...vs), max = Math.max(...vs);
+  const nb = Math.min(12, Math.max(4, Math.ceil(Math.sqrt(vs.length))));
+  const w = (max - min) / nb || 1;
+  const bins = Array.from({ length: nb }, (_, i) => ({
+    from: min + i * w, to: min + (i + 1) * w, count: 0
+  }));
+  vs.forEach(v => {
+    let idx = Math.floor((v - min) / w);
+    if (idx >= nb) idx = nb - 1;
+    bins[idx].count++;
+  });
+  const W = 780, H = 260, padL = 46, padR = 12, padT = 14, padB = 46;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const maxC = Math.max(1, ...bins.map(b => b.count));
+  let out = '';
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + ph - ph * g / 4;
+    out += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f2"/>`;
+    out += svgText(padL - 8, y + 4, String(Math.round(maxC * g / 4)),
+      { size: 12, fill: '#5c6b80', anchor: 'end' });
+  }
+  const bw = pw / nb;
+  bins.forEach((b, i) => {
+    const h = b.count / maxC * ph;
+    out += `<rect x="${padL + i * bw + 2}" y="${padT + ph - h}" width="${bw - 4}"
+      height="${Math.max(1, h)}" rx="3" fill="#1a4b8c" opacity="0.9"/>`;
+    if (b.count) out += svgText(padL + i * bw + bw / 2, padT + ph - h - 5,
+      String(b.count), { size: 11, anchor: 'middle', weight: 700 });
+    out += svgText(padL + i * bw + bw / 2, H - 28,
+      `${Math.round(b.from)}–${Math.round(b.to)}`,
+      { size: 10.5, anchor: 'middle', fill: '#5c6b80' });
+  });
+  out += svgText(W / 2, H - 8, unit ? `Значения, ${esc(unit)}` : 'Значения',
+    { size: 12, fill: '#5c6b80', anchor: 'middle' });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+/* Столбики 100 % по строкам матрицы (шкальные вопросы) */
+function likertColors(lo, hi) {
+  const ramp5 = ['#b3261e', '#d9822b', '#c9b03b', '#7fb069', '#1e7d46'];
+  const n = hi - lo + 1;
+  if (n === 5) return ramp5;
+  if (n === 7) return ['#b3261e', '#d1604a', '#d9822b', '#c9b03b', '#a5b944', '#7fb069', '#1e7d46'];
+  if (n === 10) return ['#b3261e', '#c14b32', '#d1604a', '#d9822b', '#cf9230', '#c9b03b', '#b0b83e', '#94bd4d', '#7fb069', '#1e7d46'];
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const t = n === 1 ? 0.5 : i / (n - 1);
+    const c1 = [179, 38, 30], c2 = [30, 125, 70];
+    out.push(`rgb(${c1.map((c, k) => Math.round(c + (c2[k] - c) * t)).join(',')})`);
+  }
+  return out;
+}
+
+function svgStackedRows(rows, scale) {
+  const lo = scale.min, hi = scale.max;
+  const colors = likertColors(lo, hi);
+  const W = 780, rowH = 42, headH = 34;
+  const H = headH + rows.length * rowH + 30;
+  const labelW = 300, valW = 60, barW = W - labelW - valW;
+  let out = '';
+  colors.forEach((c, i) => {
+    const v = lo + i;
+    const lab = scale.labels && scale.labels[v] ? scale.labels[v] : String(v);
+    out += `<rect x="${labelW + i * 90}" y="4" width="12" height="12" rx="3" fill="${c}"/>`;
+    out += svgText(labelW + i * 90 + 17, 14, trunc(lab, 12), { size: 11.5, fill: '#5c6b80' });
+  });
+  rows.forEach((r, ri) => {
+    const y = headH + ri * rowH;
+    const total = Object.values(r.dist || {}).reduce((s, c) => s + c, 0);
+    out += svgText(0, y + 24, trunc(r.text, 44), { size: 13 });
+    let x = labelW;
+    for (let v = lo; v <= hi; v++) {
+      const c = r.dist ? (r.dist[v] || r.dist[String(v)] || 0) : 0;
+      if (c && total) {
+        const w = c / total * barW;
+        out += `<rect x="${x}" y="${y + 6}" width="${w}" height="24" fill="${colors[v - lo]}"/>`;
+        if (w > 34) out += svgText(x + w / 2, y + 23, String(c),
+          { size: 12, fill: '#fff', anchor: 'middle', weight: 700 });
+        x += w;
+      }
+    }
+    out += svgText(W - valW, y + 24, 'x̄ ' + (r.stats && r.stats.mean != null ? r.stats.mean : '—'),
+      { size: 13.5, anchor: 'end', weight: 700, fill: '#12365f' });
+  });
+  return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">${out}</svg>`;
+}
+
+/* Обёртка карточки диаграммы + скачивание PNG */
+function chartCard(title, subtitle, svgHtml, filename, legend) {
+  return `
+  <div class="chart-card">
+    <div class="chart-head">
+      <h4>${esc(title)}</h4>
+      <button class="btn btn-ghost btn-sm chart-dl" data-fn="${esc(filename)}">Скачать PNG</button>
+    </div>
+    ${subtitle ? `<p class="muted small" style="margin:2px 0 8px">${subtitle}</p>` : ''}
+    <div class="chart-svg">${svgHtml}</div>
+    ${legend ? `<div class="legend">${legend}</div>` : ''}
+  </div>`;
+}
+
+function wireChartDownloads() {
+  document.querySelectorAll('.chart-dl').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const svg = btn.closest('.chart-card').querySelector('svg');
+      if (svg) downloadSvgPng(svg, btn.dataset.fn);
+    });
+  });
+}
+
+function downloadSvgPng(svgEl, filename) {
+  try {
+    const vb = svgEl.viewBox.baseVal;
+    const scale = 2;
+    const w = (vb && vb.width) || 780, h = (vb && vb.height) || 300;
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+    clone.setAttribute('width', w); clone.setAttribute('height', h);
+    const xml = new XMLSerializer().serializeToString(clone);
+    const url = URL.createObjectURL(new Blob([xml], { type: 'image/svg+xml;charset=utf-8' }));
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement('canvas');
+      canvas.width = w * scale; canvas.height = h * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      URL.revokeObjectURL(url);
+      canvas.toBlob(b => {
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(b);
+        a.download = filename;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+      }, 'image/png');
+    };
+    img.onerror = () => toast('Не удалось построить PNG', 'err');
+    img.src = url;
+  } catch (e) {
+    toast('Не удалось построить PNG', 'err');
+  }
+}
+
+/* ------------------- B3. ПАНЕЛЬ АДМИНИСТРАТОРА ------------------- */
+
+const QTYPES = {
+  single: 'Один вариант', multi: 'Несколько вариантов', open: 'Открытый ответ',
+  short: 'Краткий ответ', numeric: 'Числовое значение', scale: 'Оценочная шкала',
+  yesno: 'Да / Нет', rank: 'Ранжирование', matrix: 'Матрица (степень согласия)'
+};
+
+const ADMIN_MENU = [
+  ['dashboard', '📊 Общая статистика'],
+  ['results', '📋 Результаты по вопросам'],
+  ['responses', '🗂 Ответы респондентов'],
+  ['surveys', '📝 Анкеты'],
+  ['groups', '👥 Группы'],
+  ['export', '⬇ Экспорт данных'],
+  ['settings', '⚙ Настройки'],
+  ['audit', '📜 Журнал операций']
+];
+
+async function viewAdmin(h) {
+  if (me.mustChange && h !== '/admin/password') {
+    location.hash = '#/admin/password'; return;
+  }
+  const sub = h.replace('/admin', '').replace(/^\//, '') || 'dashboard';
+  const part = sub.split('/')[0], param = sub.split('/')[1];
+  if (!ADMIN_MENU.some(m => m[0] === part) && part !== 'password') {
+    location.hash = '#/admin/dashboard'; return;
+  }
+  const fn = {
+    dashboard: adminDashboard, results: adminResults, responses: adminResponses,
+    surveys: (param) => param ? adminSurveysEditor(param) : adminSurveys(),
+    groups: adminGroups, export: adminExport,
+    settings: adminSettings, audit: adminAudit, password: adminPassword
+  }[part];
+  await fn(param);
+}
+
+function adminShell(active, contentHtml) {
+  app().innerHTML = renderTopbar('НАУЧНО-ИССЛЕДОВАТЕЛЬСКАЯ ПЛАТФОРМА · панель исследования') + `
+  <div class="container-wide">
+    <div class="admin-layout">
+      <nav class="admin-side">
+        ${ADMIN_MENU.map(m => `<a href="#/admin/${m[0]}" class="${m[0] === active ? 'active' : ''}">${m[1]}</a>`).join('')}
+      </nav>
+      <div class="admin-main" id="admin-main">${contentHtml}</div>
+    </div>
+  </div>`;
+  wireTopbar();
+}
+
+/* ---------- общие фильтры (анкета / версия / тестовые) ---------- */
+
+async function ensureAdminSelection() {
+  if (adminSel.surveyList) return adminSel.surveyList;
+  const r = await api('GET', '/api/admin/surveys');
+  adminSel.surveyList = r.surveys || [];
+  if (!adminSel.surveyId && adminSel.surveyList.length) {
+    const act = adminSel.surveyList.find(s => s.status === 'active');
+    adminSel.surveyId = (act || adminSel.surveyList[0]).id;
+  }
+  if (adminSel.surveyId) await loadVersions();
+  return adminSel.surveyList;
+}
+
+async function loadVersions() {
+  adminSel.versions = [];
+  if (!adminSel.surveyId) return;
+  try {
+    const r = await api('GET', '/api/admin/surveys/' + adminSel.surveyId);
+    adminSel.versions = r.versions || [];
+    adminSel.survey = r.survey;
+    if (adminSel.versionId && !adminSel.versions.some(v => v.id === adminSel.versionId))
+      adminSel.versionId = null;
+  } catch (e) { adminSel.versions = []; }
+}
+
+function filterBarHtml() {
+  const sv = adminSel.surveyList || [];
+  const ver = adminSel.versions || [];
+  return `
+  <div class="filters">
+    <label class="field f-item"><span>Анкета (исследование)</span>
+      <select id="f-survey">
+        ${sv.map(s => `<option value="${s.id}" ${s.id === adminSel.surveyId ? 'selected' : ''}>
+          ${esc(s.code)} — ${esc(trunc(s.title, 34))}</option>`).join('')}
+      </select>
+    </label>
+    <label class="field f-item"><span>Версия анкеты</span>
+      <select id="f-version">
+        <option value="">Последняя опубликованная</option>
+        ${ver.map(v => `<option value="${v.id}" ${v.id === adminSel.versionId ? 'selected' : ''}>
+          Версия ${v.version} (${v.count} отв.)</option>`).join('')}
+      </select>
+    </label>
+    <label class="field f-item"><span>Тестовые ответы</span>
+      <select id="f-test">
+        <option value="0" ${!adminSel.includeTest ? 'selected' : ''}>Исключить (реальные данные)</option>
+        <option value="1" ${adminSel.includeTest ? 'selected' : ''}>Включать тестовые</option>
+      </select>
+    </label>
+  </div>`;
+}
+
+function wireFilterBar() {
+  const s = document.getElementById('f-survey');
+  if (s) s.addEventListener('change', async () => {
+    adminSel.surveyId = Number(s.value); adminSel.versionId = null;
+    await loadVersions(); route();
+  });
+  const v = document.getElementById('f-version');
+  if (v) v.addEventListener('change', () => {
+    adminSel.versionId = v.value ? Number(v.value) : null; route();
+  });
+  const t = document.getElementById('f-test');
+  if (t) t.addEventListener('change', () => {
+    adminSel.includeTest = Number(t.value); route();
+  });
+}
+
+function adminQS() {
+  const p = new URLSearchParams({ survey_id: adminSel.surveyId });
+  if (adminSel.versionId) p.set('version_id', adminSel.versionId);
+  if (adminSel.includeTest) p.set('include_test', '1');
+  return p.toString();
+}
+
+/* ---------- РАЗДЕЛ 1: общая статистика ---------- */
+
+async function adminDashboard() {
+  await ensureAdminSelection();
+  const list = adminSel.surveyList || [];
+  if (!list.length) {
+    return adminShell('dashboard', `
+      <div class="card"><h2>Общая статистика</h2>
+      <div class="alert alert-warn">Нет ни одной анкеты. Создайте анкету в разделе
+      «Анкеты», затем опубликуйте её.</div></div>`);
+  }
+  const ov = await api('GET', '/api/admin/overview?' + adminQS());
+  const s = ov.survey;
+  const groupCards = (ov.by_group || []).map(g => `
+    <div class="stat-card"><div class="val">${g.count}</div>
+      <div class="lbl">${esc(g.name)} (${esc(g.code)})</div></div>`).join('');
+  const verRows = (ov.versions || []).map(v => `
+    <tr class="${v.id === ov.version_id ? 'hl' : ''}">
+      <td>Версия ${v.version}</td><td>${fmtDT(v.published_at)}</td>
+      <td class="num">${v.count}</td>
+      <td><button class="btn btn-ghost btn-sm" data-ver="${v.id}">Результаты этой версии</button></td>
+    </tr>`).join('');
+  adminShell('dashboard', `
+    <div class="card"><h2>Общая статистика · ${esc(s.code)}</h2>
+      ${filterBarHtml()}
+      <div class="stat-grid">
+        <div class="stat-card"><div class="val">${ov.total}</div><div class="lbl">Заполненных анкет (всего)</div></div>
+        <div class="stat-card"><div class="val">${ov.total}</div><div class="lbl">Завершённых анкет</div></div>
+        <div class="stat-card"><div class="val">${ov.incomplete}</div><div class="lbl">Незавершённых (черновики — в браузере респондентов)</div></div>
+        <div class="stat-card"><div class="val" style="font-size:1.2rem">${fmtDT(ov.last_response_at)}</div><div class="lbl">Дата последнего ответа</div></div>
+      </div>
+      <p class="muted small">Первая анкета: ${fmtDT(ov.first_response_at)} ·
+      статус анкеты: ${s.status === 'active' ? '<span class="tag tag-active">сбор ответов идёт</span>'
+        : s.status === 'closed' ? '<span class="tag tag-closed">сбор закрыт</span>'
+        : '<span class="tag tag-draft">черновик</span>'}</p>
+    </div>
+    <div class="card"><h3>Динамика поступления ответов</h3>
+      ${Object.keys(ov.by_date || {}).length
+        ? chartCard('Поступление анкет по дням', `Всего за период: ${ov.total}`,
+            svgLine(ov.by_date), 'dynamics')
+        : '<p class="muted">Ответов пока нет.</p>'}
+    </div>
+    <div class="card"><h3>Распределение по группам</h3>
+      <div class="stat-grid">${groupCards || '<p class="muted">Группы не заданы.</p>'}</div>
+    </div>
+    <div class="card"><h3>Версии анкеты</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Версия</th><th>Дата публикации</th><th class="num">Ответов</th><th></th></tr></thead>
+        <tbody>${verRows || '<tr><td colspan="4">Версий нет</td></tr>'}</tbody>
+      </table></div>
+    </div>`);
+  wireFilterBar(); wireChartDownloads();
+  document.querySelectorAll('[data-ver]').forEach(b =>
+    b.addEventListener('click', () => {
+      adminSel.versionId = Number(b.dataset.ver); route();
+    }));
+}
+
+/* ---------- РАЗДЕЛ 2: результаты по вопросам ---------- */
+
+function statsLine(q) {
+  let s = `Действительных ответов: <b>${q.answered}</b> из ${q.n}; пропусков: <b>${q.skipped}</b>`;
+  s += ` · проценты считаются от числа ответивших (${q.answered})`;
+  if (q.multi_note) s += '. Сумма процентов может превышать 100 %.';
+  return s;
+}
+
+function optTable(q, groups) {
+  const gs = groups.filter(g => (q.options || []).some(o => o.by_group && o.by_group[g.id]));
+  const head = ['Вариант ответа', 'Абс.', '% от ответивших']
+    .concat(gs.map(g => `${g.code}`));
+  const rows = (q.options || []).map(o => {
+    let r = `<td>${esc(o.text)}</td><td class="num">${o.count}</td><td class="num">${fmtPct(o.pct)}</td>`;
+    r += gs.map(g => {
+      const bg = o.by_group[g.id];
+      return `<td class="num">${bg ? bg.count + ' (' + fmtPct(bg.pct) + ')' : '—'}</td>`;
+    }).join('');
+    return `<tr>${r}</tr>`;
+  }).join('');
+  const foot = gs.length ? `
+    <tr><td><b>Всего ответивших</b></td><td class="num"><b>${q.answered}</b></td><td></td>
+    ${gs.map(g => `<td class="num"><b>${(q.group_answered || {})[g.id] || 0}</b></td>`).join('')}</tr>` : '';
+  return `
+  <div class="table-wrap"><table>
+    <thead><tr>${head.map(h => `<th${h === 'Вариант ответа' ? '' : ' class="num"'}>${esc(h)}</th>`).join('')}</tr></thead>
+    <tbody>${rows}${foot}</tbody>
+  </table></div>`;
+}
+
+function statsTable(st, title) {
+  if (!st || !st.n) return '<p class="muted">Нет данных</p>';
+  return `
+  <div class="table-wrap"><table style="max-width:560px">
+    <thead><tr><th>${esc(title || 'Показатель')}</th><th class="num">Значение</th></tr></thead>
+    <tbody>
+      <tr><td>Наблюдений (n)</td><td class="num">${st.n}</td></tr>
+      <tr><td>Среднее арифметическое</td><td class="num">${st.mean == null ? '—' : st.mean}</td></tr>
+      <tr><td>Медиана</td><td class="num">${st.median == null ? '—' : st.median}</td></tr>
+      <tr><td>Минимум</td><td class="num">${st.min == null ? '—' : st.min}</td></tr>
+      <tr><td>Максимум</td><td class="num">${st.max == null ? '—' : st.max}</td></tr>
+      <tr><td>Станд. отклонение (n−1)</td><td class="num">${st.std == null ? '—' : st.std}</td></tr>
+    </tbody>
+  </table></div>`;
+}
+
+function groupDiffTable(q, groups) {
+  const gs = groups.filter(g => (q.options || []).some(o => o.by_group && o.by_group[g.id]));
+  if (gs.length < 2) return '';
+  let rows = '';
+  (q.options || []).forEach(o => {
+    const vals = gs.map(g => o.by_group[g.id] ? o.by_group[g.id].pct : null).filter(v => v != null);
+    const diff = vals.length >= 2 ? Math.max(...vals) - Math.min(...vals) : null;
+    rows += `<tr><td>${esc(trunc(o.text, 40))}</td>
+      ${gs.map(g => `<td class="num">${o.by_group[g.id] ? fmtPct(o.by_group[g.id].pct) : '—'}</td>`).join('')}
+      <td class="num">${diff == null ? '—' : '±' + diff.toFixed(1).replace('.', ',') + ' п.п.'}</td></tr>`;
+  });
+  return `
+  <h4 style="margin:16px 0 6px">Сравнение групп</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Вариант</th>${gs.map(g => `<th class="num">${esc(g.code)}</th>`).join('')}<th class="num">Различие</th></tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+async function adminResults() {
+  await ensureAdminSelection();
+  const r = await api('GET', '/api/admin/questions?' + adminQS());
+  const groups = r.groups || [];
+  const cards = (r.questions || []).map(q => {
+    let body = '';
+    const fname = 'vopros_' + q.code;
+    if (q.type === 'single' || q.type === 'yesno' || q.type === 'multi') {
+      const items = q.options.map(o => ({ label: o.text, count: o.count, pct: o.pct }));
+      body += optTable(q, groups);
+      body += chartCard('Распределение ответов', statsLine(q), svgBarH(items), fname + '_diagramma');
+      if ((q.type === 'single' || q.type === 'yesno') && q.options.length <= 6 && q.answered)
+        body += chartCard('Структура ответов', `n = ${q.answered}`,
+          svgPie(items, q.answered), fname + '_krugovaya');
+      const gs = groups.filter(g => q.options.some(o => o.by_group && o.by_group[g.id]));
+      if (gs.length >= 2) {
+        body += groupDiffTable(q, groups);
+        body += chartCard('Сравнение групп', 'Абсолютные значения по группам; над столбцами — числа, под подписями — проценты',
+          svgGrouped(q.options.map(o => trunc(o.text, 16)),
+            gs.map((g, gi) => ({
+              name: `${g.code} (${g.name})`, color: PALETTE[gi],
+              values: q.options.map(o => o.by_group[g.id] || { count: 0, pct: 0 })
+            }))), fname + '_gruppy');
+      }
+    } else if (q.type === 'scale') {
+      const lo = q.scale && q.scale.min || 1, hi = q.scale && q.scale.max || 5;
+      const distItems = [];
+      for (let v = lo; v <= hi; v++) distItems.push(v);
+      body += `<p class="muted small" style="margin:4px 0">Распределение по значениям шкалы:</p>`;
+      body += optTable({
+        ...q, options: distItems.map(v => {
+          const c = (q.dist && (q.dist[v] || q.dist[String(v)])) || 0;
+          return { code: v, text: (q.scale && q.scale.labels && q.scale.labels[v]) || String(v),
+                   count: c, pct: q.answered ? c / q.answered * 100 : 0, by_group: {} };
+        }), group_answered: {}
+      }, []);
+      body += statsTable(q.stats, 'Описательные статистики');
+      body += chartCard('Распределение по шкале', statsLine(q),
+        svgBarH(distItems.map(v => {
+          const c = (q.dist && (q.dist[v] || q.dist[String(v)])) || 0;
+          const lab = (q.scale && q.scale.labels && q.scale.labels[v]) || String(v);
+          return { label: lab, count: c, pct: q.answered ? c / q.answered * 100 : 0 };
+        })), fname + '_diagramma');
+      if (groups.length >= 2) {
+        const bgs = groups.filter(g => q.by_group_stats && q.by_group_stats[g.id]);
+        if (bgs.length >= 2)
+          body += chartCard('Средние по группам', 'Среднее значение шкалы в каждой группе',
+            svgBarH(bgs.map(g => ({
+              label: `${g.name} (${g.code})`,
+              count: q.by_group_stats[g.id].mean,
+              pct: q.by_group_stats[g.id].mean
+            }))), fname + '_gruppy_srednie');
+      }
+    } else if (q.type === 'numeric') {
+      body += statsTable(q.stats, 'Описательные статистики' + (q.unit ? `, ${q.unit}` : ''));
+      body += chartCard('Гистограмма распределения', statsLine(q),
+        svgHist(q.values || [], q.unit), fname + '_gistogramma');
+    } else if (q.type === 'rank') {
+      body += `
+      <div class="table-wrap"><table>
+        <thead><tr><th>Фактор</th><th class="num">Среднее место</th><th class="num">Ранжировали, раз</th></tr></thead>
+        <tbody>${(q.items || []).map(it => `
+          <tr><td>${esc(it.text)}</td>
+          <td class="num">${it.avg_rank == null ? '—' : it.avg_rank}</td>
+          <td class="num">${it.count}</td></tr>`).join('')}
+        </tbody></table></div>`;
+      body += chartCard('Средние места факторов', 'Меньше — значимее (1 — наиболее значимый); ' + statsLine(q),
+        svgBarH((q.items || []).map(it => ({
+          label: it.text, count: it.avg_rank || 0,
+          pct: it.avg_rank || 0 }))), fname + '_mesta');
+    } else if (q.type === 'matrix') {
+      const head = `<div class="table-wrap"><table>
+        <thead><tr><th>Утверждение</th>${Array.from({ length: (q.scale.max - q.scale.min + 1) }, (_, k) => k + q.scale.min)
+          .map(v => `<th class="num">${(q.scale.labels && q.scale.labels[v]) || v}</th>`).join('')}
+          <th class="num">Среднее</th></tr></thead>
+        <tbody>${(q.rows || []).map(rw => `<tr><td>${esc(rw.text)}</td>
+          ${Array.from({ length: (q.scale.max - q.scale.min + 1) }, (_, k) => k + q.scale.min)
+            .map(v => `<td class="num">${(rw.dist && (rw.dist[v] || rw.dist[String(v)])) || 0}</td>`).join('')}
+          <td class="num"><b>${rw.stats && rw.stats.mean != null ? rw.stats.mean : '—'}</b></td></tr>`).join('')}
+        </tbody></table></div>`;
+      body += head;
+      body += chartCard('Распределение по строкам (100 %)',
+        statsLine(q) + '. Цвета соответствуют значениям шкалы — см. легенду',
+        svgStackedRows(q.rows || [], q.scale || { min: 1, max: 5 }), fname + '_matrica');
+    } else {
+      body += `<p class="muted small" style="margin:4px 0">Исходные тексты ответов (${q.answered}, приводятся без изменений):</p>`;
+      body += (q.texts || []).map(t => `<div class="answer-view">${esc(t)}</div>`).join('')
+        || '<p class="muted">Текстовых ответов нет.</p>';
+    }
+    const badge = q.required ? 'обязательный' : 'необязательный';
+    return `
+    <div class="card">
+      <h3>Вопрос ${esc(q.code)} · <span class="muted" style="font-weight:400">${QTYPES[q.type] || q.type}</span></h3>
+      <p style="margin:2px 0"><b>${esc(q.title)}</b></p>
+      ${q.help ? `<p class="muted small" style="margin:2px 0">${esc(q.help)}</p>` : ''}
+      ${q.indicator ? `<p class="small" style="margin:2px 0">Показатель: <span class="tag tag-active">${esc(q.indicator)}</span>
+        · ${badge}</p>` : ''}
+      ${body}
+    </div>`;
+  }).join('');
+
+  adminShell('results', `
+    <div class="card"><h2>Результаты по вопросам · ${esc(r.survey.code)}, версия ${r.survey.version}</h2>
+      ${filterBarHtml()}
+      <p class="muted small">Всего анкет в выборе: <b>${r.total}</b>. Все показатели
+      пересчитываются автоматически при поступлении новых ответов. Проценты считаются
+      от числа действительных ответов на вопрос.</p>
+    </div>
+    ${cards || '<div class="card"><p class="muted">Опубликованных версий с вопросами нет.</p></div>'}`);
+  wireFilterBar(); wireChartDownloads();
+}
+
+/* ------------------- B4. Ответы, анкеты, редактор ------------------- */
+
+function answerText(q, v) {
+  if (v == null || v === '' || (Array.isArray(v) && !v.length)) return '— не отвечено —';
+  switch (q.type) {
+    case 'single': return v.text || v.code;
+    case 'multi': return v.map(x => x.text).join('; ');
+    case 'yesno': return v === 'yes' ? 'Да' : 'Нет';
+    case 'scale': return String(v);
+    case 'numeric': return String(v);
+    case 'rank': return v.map((x, i) => `${i + 1}) ${x.text}`).join('; ');
+    case 'matrix': {
+      const rows = q.rows || [];
+      return Object.entries(v).map(([rc, val]) => {
+        const rw = rows.find(x => x.code === rc);
+        return `${rw ? rw.text : rc} — ${val}`;
+      }).join('; ');
+    }
+    default: return String(v);
+  }
+}
+
+/* ---------- РАЗДЕЛ 3: ответы респондентов ---------- */
+
+async function adminResponses() {
+  await ensureAdminSelection();
+  const r = await api('GET', '/api/admin/responses?' + adminQS());
+  const ver = adminSel.versions.find(v =>
+    v.id === (adminSel.versionId || (adminSel.versions[adminSel.versions.length - 1] || {}).id));
+  const questions = (ver && ver.definition && ver.definition.questions) || [];
+  const rows = (r.responses || []).map(resp => `
+    <tr data-id="${resp.id}">
+      <td>№ ${resp.id}</td>
+      <td class="nowrap">${fmtDT(resp.created_at)}</td>
+      <td>${resp.group_name
+        ? `<span class="tag tag-active">${esc(resp.group_code)}</span> ${esc(resp.group_name)}`
+        : '<span class="muted">без группы</span>'}
+        ${resp.respondent_code ? `<div class="muted small">код: ${esc(resp.respondent_code)}</div>` : ''}</td>
+      <td>${resp.is_test ? '<span class="tag tag-test">тестовая</span>' : '<span class="muted">реальная</span>'}</td>
+      <td class="nowrap">
+        <button class="btn btn-ghost btn-sm act-view">Просмотр</button>
+        <button class="btn btn-ghost btn-sm act-test">${resp.is_test ? 'Снять флаг' : 'Тест'}</button>
+        <button class="btn btn-danger btn-sm act-del">Удалить</button>
+      </td>
+    </tr>
+    <tr class="view-row" data-id="${resp.id}" style="display:none">
+      <td colspan="5">
+        <div class="answer-view">
+          ${questions.map((q, i) => `
+            <div style="margin:5px 0"><b>${i + 1}. ${esc(trunc(q.title, 90))}</b><br>
+            ${esc(answerText(q, resp.answers ? resp.answers[q.id] : null))}</div>`).join('')}
+          ${!questions.length ? '<p class="muted">Определение версии недоступно.</p>' : ''}
+        </div>
+      </td>
+    </tr>`).join('');
+
+  adminShell('responses', `
+    <div class="card"><h2>Ответы респондентов · ${esc(adminSel.survey.code || '')}</h2>
+      ${filterBarHtml()}
+      <p class="muted small">Всего анкет в выборе: <b>${r.total}</b> (версия ${r.version}).
+      Просмотр индивидуальных ответов доступен только администратору; персональные данные не собираются.</p>
+    </div>
+    <div class="card">
+      <div class="table-wrap"><table>
+        <thead><tr><th>Номер анкеты</th><th>Дата и время</th><th>Группа</th><th>Статус</th><th>Действия</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="5">Ответов нет</td></tr>'}</tbody>
+      </table></div>
+    </div>`);
+  wireFilterBar();
+
+  document.querySelectorAll('.act-view').forEach(b => b.addEventListener('click', () => {
+    const tr = b.closest('tr');
+    const vr = document.querySelector(`.view-row[data-id="${tr.dataset.id}"]`);
+    vr.style.display = vr.style.display === 'none' ? '' : 'none';
+    b.textContent = vr.style.display === 'none' ? 'Просмотр' : 'Скрыть';
+  }));
+  document.querySelectorAll('.act-test').forEach(b => b.addEventListener('click', async () => {
+    const id = b.closest('tr').dataset.id;
+    await api('POST', `/api/admin/responses/${id}/test`);
+    toast('Флаг тестового ответа изменён', 'ok');
+    route();
+  }));
+  document.querySelectorAll('.act-del').forEach(b => b.addEventListener('click', async () => {
+    const id = b.closest('tr').dataset.id;
+    openModal(`<h3>Удалить ответ № ${id}?</h3>
+      <p class="muted">Удаление фиксируется в журнале операций. Действие необратимо.</p>
+      <div class="btn-row"><button class="btn btn-ghost" id="m-no">Отмена</button>
+      <span class="spacer"></span><button class="btn btn-danger" id="m-yes">Удалить</button></div>`)
+      .querySelector('#m-no').addEventListener('click', closeModal);
+    document.getElementById('m-yes').addEventListener('click', async () => {
+      await api('DELETE', '/api/admin/responses/' + id);
+      closeModal(); toast('Ответ удалён', 'ok'); route();
+    });
+  }));
+}
+
+/* ---------- РАЗДЕЛ 4: управление анкетами ---------- */
+
+async function adminSurveys() {
+  const r = await api('GET', '/api/admin/surveys');
+  const rows = (r.surveys || []).map(s => `
+    <tr>
+      <td><b>${esc(s.code)}</b></td>
+      <td>${esc(s.title)}
+        <div class="muted small">${esc(trunc(s.description || '', 70))}</div></td>
+      <td>${s.status === 'active' ? '<span class="tag tag-active">сбор идёт</span>'
+        : s.status === 'closed' ? '<span class="tag tag-closed">закрыт</span>'
+        : '<span class="tag tag-draft">черновик</span>'}</td>
+      <td>${s.display_mode === 'onepage' ? 'одна страница' : 'по вопросам'}</td>
+      <td class="num">${s.responses}</td>
+      <td class="num">${s.latest_version || '—'}</td>
+      <td class="nowrap">
+        <a class="btn btn-ghost btn-sm" href="#/admin/surveys/${s.id}">Редактировать</a>
+        ${!s.responses ? `<button class="btn btn-danger btn-sm act-del-survey" data-id="${s.id}">Удалить</button>` : ''}
+      </td>
+    </tr>`).join('');
+  adminShell('surveys', `
+    <div class="card"><h2>Анкеты</h2>
+      <p class="muted small">Опубликованная версия анкеты неизменяема: правки сохраняются
+      в черновик, публикация создаёт новую версию. Ответы навсегда остаются привязаны
+      к той версии, по которой заполнялись, поэтому данные не «пересобираются» задним числом.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Код</th><th>Название</th><th>Статус</th><th>Режим</th>
+          <th class="num">Ответов</th><th class="num">Версия</th><th>Действия</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="7">Анкет нет</td></tr>'}</tbody>
+      </table></div>
+    </div>
+    <div class="card"><h3>Создать новую анкету</h3>
+      <div class="grid-2">
+        <label class="field"><span>Код анкеты (латиница, например ANK2)</span>
+          <input type="text" id="ns-code" placeholder="ANK2"></label>
+        <label class="field"><span>Название анкеты</span>
+          <input type="text" id="ns-title" placeholder="Анкета изучения …"></label>
+      </div>
+      <label class="field"><span>Краткое описание (видно респонденту)</span>
+        <input type="text" id="ns-desc"></label>
+      <div class="grid-2">
+        <label class="field"><span>Режим показа вопросов</span>
+          <select id="ns-mode"><option value="pager">По одному («Далее»)</option>
+            <option value="onepage">Все на одной странице</option></select></label>
+        <label class="field"><span>Код группы участника</span>
+          <select id="ns-group"><option value="0">Не запрашивать</option>
+            <option value="1">Запрашивать код группы</option></select></label>
+      </div>
+      <div class="btn-row"><button class="btn btn-primary" id="ns-create">Создать черновик</button></div>
+    </div>`);
+  document.getElementById('ns-create').addEventListener('click', async () => {
+    try {
+      const rr = await api('POST', '/api/admin/surveys', {
+        code: document.getElementById('ns-code').value.trim(),
+        title: document.getElementById('ns-title').value.trim(),
+        description: document.getElementById('ns-desc').value.trim(),
+        display_mode: document.getElementById('ns-mode').value,
+        ask_group: document.getElementById('ns-group').value === '1'
+      });
+      toast('Анкета создана', 'ok');
+      location.hash = '#/admin/surveys/' + rr.id;
+    } catch (err) { toast(detailMsg(err), 'err'); }
+  });
+  document.querySelectorAll('.act-del-survey').forEach(b =>
+    b.addEventListener('click', async () => {
+      if (!confirm('Удалить анкету без ответов?')) return;
+      try { await api('DELETE', '/api/admin/surveys/' + b.dataset.id); toast('Удалена', 'ok'); route(); }
+      catch (err) { toast(detailMsg(err), 'err'); }
+    }));
+}
+
+/* ---------- редактор анкеты ---------- */
+
+let EDIT = null;
+
+async function adminSurveysEditor(id) {
+  const r = await api('GET', '/api/admin/surveys/' + id);
+  const s = r.survey;
+  EDIT = {
+    id: s.id,
+    meta: { title: s.title, description: s.description, display_mode: s.display_mode },
+    defn: JSON.parse(JSON.stringify(s.draft_definition || { questions: [] })),
+    responses: s.responses || 0
+  };
+  const verRows = (r.versions || []).map(v => `
+    <tr><td>Версия ${v.version}</td><td>${fmtDT(v.published_at)}</td>
+      <td class="num">${v.count}</td>
+      <td><button class="btn btn-ghost btn-sm" data-ver="${v.id}">Результаты</button></td></tr>`).join('');
+  adminShell('surveys', `
+    <div class="card">
+      <h2>Редактор анкеты · ${esc(s.code)}
+        ${s.status === 'active' ? '<span class="tag tag-active">сбор идёт</span>'
+          : s.status === 'closed' ? '<span class="tag tag-closed">закрыт</span>'
+          : '<span class="tag tag-draft">черновик</span>'}</h2>
+      <p class="muted small">Ответов по анкете: ${s.responses}. Публикация всегда создаёт
+      НОВУЮ версию — собранные данные остаются неизменными и привязанными к своей версии.</p>
+      <div class="grid-2">
+        <label class="field"><span>Название анкеты</span>
+          <input type="text" id="e-title" value="${esc(EDIT.meta.title)}"></label>
+        <label class="field"><span>Режим показа вопросов</span>
+          <select id="e-mode">
+            <option value="pager" ${EDIT.meta.display_mode === 'pager' ? 'selected' : ''}>По одному («Далее»)</option>
+            <option value="onepage" ${EDIT.meta.display_mode === 'onepage' ? 'selected' : ''}>Все на одной странице</option>
+          </select></label>
+      </div>
+      <label class="field"><span>Описание (видно респонденту)</span>
+        <input type="text" id="e-desc" value="${esc(EDIT.meta.description)}"></label>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="e-save-meta">Сохранить метаданные</button>
+        <span class="spacer"></span>
+        ${s.status === 'active'
+          ? '<button class="btn btn-danger" id="e-close">Закрыть сбор ответов</button>' : ''}
+      </div>
+    </div>
+
+    <div class="card"><h3>Тексты анкеты</h3>
+      <label class="field"><span>Приветствие и инструкция</span>
+        <textarea id="e-welcome">${esc(EDIT.defn.welcome || '')}</textarea></label>
+      <label class="field"><span>Текст согласия на обработку ответов</span>
+        <textarea id="e-consent">${esc(EDIT.defn.consent || '')}</textarea></label>
+      <label class="field"><span>Сообщение после отправки</span>
+        <textarea id="e-final" style="min-height:60px">${esc(EDIT.defn.final_text || '')}</textarea></label>
+      <div class="grid-2">
+        <label class="field"><span>Код группы</span>
+          <select id="e-askgroup">
+            <option value="0" ${!EDIT.defn.ask_group ? 'selected' : ''}>Не запрашивать</option>
+            <option value="1" ${EDIT.defn.ask_group ? 'selected' : ''}>Запрашивать у респондента</option>
+          </select></label>
+        <label class="field"><span>Анонимный код респондента</span>
+          <select id="e-askcode">
+            <option value="0" ${!EDIT.defn.ask_code ? 'selected' : ''}>Не запрашивать</option>
+            <option value="1" ${EDIT.defn.ask_code ? 'selected' : ''}>Запрашивать</option>
+          </select></label>
+      </div>
+      <label class="field"><span>Подсказка к коду группы</span>
+        <input type="text" id="e-grouphint" value="${esc(EDIT.defn.group_hint || '')}"></label>
+      <div class="btn-row"><button class="btn btn-ghost" id="e-save-texts">Сохранить тексты</button></div>
+    </div>
+
+    <div class="card"><h3>Вопросы анкеты</h3>
+      <div id="qlist"></div>
+      <div class="btn-row">
+        <button class="btn btn-ghost" id="q-add">+ Добавить вопрос</button>
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="q-preview">Предпросмотр</button>
+        <button class="btn btn-primary" id="q-save">Сохранить черновик</button>
+        <button class="btn btn-primary" id="q-publish">Опубликовать версию</button>
+      </div>
+      <div id="q-msg"></div>
+    </div>
+
+    <div class="card"><h3>Опубликованные версии</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Версия</th><th>Дата публикации</th><th class="num">Ответов</th><th></th></tr></thead>
+        <tbody>${verRows || '<tr><td colspan="4">Пока не публиковалась</td></tr>'}</tbody>
+      </table></div>
+    </div>`);
+  renderQuestionEditors();
+
+  document.getElementById('e-save-meta').addEventListener('click', async () => {
+    try {
+      await api('PUT', '/api/admin/surveys/' + EDIT.id, {
+        title: document.getElementById('e-title').value,
+        description: document.getElementById('e-desc').value,
+        display_mode: document.getElementById('e-mode').value
+      });
+      toast('Метаданные сохранены', 'ok');
+    } catch (err) { toast(detailMsg(err), 'err'); }
+  });
+  document.getElementById('e-save-texts').addEventListener('click', () => {
+    EDIT.defn.welcome = document.getElementById('e-welcome').value;
+    EDIT.defn.consent = document.getElementById('e-consent').value;
+    EDIT.defn.final_text = document.getElementById('e-final').value;
+    EDIT.defn.ask_group = document.getElementById('e-askgroup').value === '1';
+    EDIT.defn.ask_code = document.getElementById('e-askcode').value === '1';
+    EDIT.defn.group_hint = document.getElementById('e-grouphint').value;
+    saveDefinition('Тексты анкеты сохранены');
+  });
+  const closeBtn = document.getElementById('e-close');
+  if (closeBtn) closeBtn.addEventListener('click', async () => {
+    if (!confirm('Закрыть сбор ответов по этой анкете? Респонденты больше не смогут заполнять её.')) return;
+    await api('POST', `/api/admin/surveys/${EDIT.id}/close`);
+    toast('Сбор ответов закрыт', 'ok'); route();
+  });
+  document.getElementById('q-add').addEventListener('click', () => {
+    const qs = EDIT.defn.questions;
+    let maxN = 0;
+    qs.forEach(q => { const m = /^q(\d+)$/.exec(q.id); if (m) maxN = Math.max(maxN, +m[1]); });
+    qs.push({ id: 'q' + (maxN + 1), type: 'single', title: '', help: '',
+      required: true, indicator: '', options: [
+        { code: 'o1', text: 'Вариант 1' }, { code: 'o2', text: 'Вариант 2' }] });
+    renderQuestionEditors();
+    document.getElementById('qlist').lastElementChild.scrollIntoView({ behavior: 'smooth' });
+  });
+  document.getElementById('q-preview').addEventListener('click', openPreview);
+  document.getElementById('q-save').addEventListener('click', () => saveDefinition('Черновик сохранён'));
+  document.getElementById('q-publish').addEventListener('click', publishConfirm);
+  document.querySelectorAll('[data-ver]').forEach(b =>
+    b.addEventListener('click', () => {
+      adminSel.surveyId = EDIT.id; adminSel.versionId = Number(b.dataset.ver);
+      location.hash = '#/admin/results'; route();
+    }));
+}
+
+const SCALE_PRESETS = [
+  ['likert5', 'Шкала Лайкерта (5, с подписями)'],
+  ['scale5', '5-балльная (1–5)'],
+  ['scale7', '7-балльная (1–7)'],
+  ['scale10', '10-балльная (1–10)'],
+  ['custom', 'Пользовательская…']
+];
+
+function scalePresetOf(scale) {
+  if (!scale) return 'custom';
+  if (scale.max === 5 && scale.labels && Object.keys(scale.labels).length) return 'likert5';
+  if (scale.max === 5) return 'scale5';
+  if (scale.max === 7) return 'scale7';
+  if (scale.max === 10) return 'scale10';
+  return 'custom';
+}
+
+function renderQuestionEditors() {
+  const host = document.getElementById('qlist');
+  host.innerHTML = EDIT.defn.questions.map((q, i) => `
+    <div class="q-editor" data-idx="${i}">
+      <div class="qe-head">
+        <span class="qe-num">${i + 1}.</span>
+        <select class="qe-type" style="max-width:250px">
+          ${Object.entries(QTYPES).map(([k, v]) =>
+            `<option value="${k}" ${q.type === k ? 'selected' : ''}>${v}</option>`).join('')}
+        </select>
+        <label class="small" style="display:flex;gap:6px;align-items:center">
+          <input type="checkbox" class="qe-req" ${q.required ? 'checked' : ''}> обязательный</label>
+        <span class="spacer" style="flex:1"></span>
+        <button class="rk-btn qe-up" title="Выше">↑</button>
+        <button class="rk-btn qe-down" title="Ниже">↓</button>
+        <button class="rk-btn qe-dup" title="Дублировать">⧉</button>
+        <button class="rk-btn qe-del" title="Удалить">✕</button>
+      </div>
+      <label class="field"><span>Формулировка вопроса</span>
+        <textarea class="qe-title" style="min-height:64px">${esc(q.title)}</textarea></label>
+      <div class="grid-2">
+        <label class="field"><span>Пояснение к вопросу (необязательно)</span>
+          <input type="text" class="qe-help" value="${esc(q.help || '')}"></label>
+        <label class="field"><span>Диагностический показатель (необязательно)</span>
+          <input type="text" class="qe-ind" value="${esc(q.indicator || '')}"></label>
+      </div>
+      <div class="qe-extra">${renderTypeEditor(q)}</div>
+    </div>`).join('');
+
+  host.querySelectorAll('.q-editor').forEach(card => {
+    const i = Number(card.dataset.idx);
+    const q = EDIT.defn.questions[i];
+    card.querySelector('.qe-title').addEventListener('input', e => q.title = e.target.value);
+    card.querySelector('.qe-help').addEventListener('input', e => q.help = e.target.value);
+    card.querySelector('.qe-ind').addEventListener('input', e => q.indicator = e.target.value);
+    card.querySelector('.qe-req').addEventListener('change', e => q.required = e.target.checked);
+    card.querySelector('.qe-type').addEventListener('change', e => {
+      q.type = e.target.value;
+      if (['single', 'multi', 'rank'].includes(q.type) && !q.options)
+        q.options = [{ code: 'o1', text: 'Вариант 1' }, { code: 'o2', text: 'Вариант 2' }];
+      if (q.type === 'scale' && !q.scale) q.scale = JSON.parse(JSON.stringify(LIKERT5));
+      if (q.type === 'matrix' && !q.rows) q.rows = [{ code: 'r1', text: 'Утверждение 1' }];
+      if (q.type === 'matrix' && !q.scale) q.scale = JSON.parse(JSON.stringify(LIKERT5));
+      if (q.type === 'numeric' && !q.numeric) q.numeric = { min: 0, max: 100, unit: '' };
+      EDIT.defn.questions[i] = q;
+      renderQuestionEditors();
+    });
+    card.querySelector('.qe-up').addEventListener('click', () => {
+      if (i === 0) return;
+      [EDIT.defn.questions[i - 1], EDIT.defn.questions[i]] =
+        [EDIT.defn.questions[i], EDIT.defn.questions[i - 1]];
+      renderQuestionEditors();
+    });
+    card.querySelector('.qe-down').addEventListener('click', () => {
+      if (i === EDIT.defn.questions.length - 1) return;
+      [EDIT.defn.questions[i + 1], EDIT.defn.questions[i]] =
+        [EDIT.defn.questions[i], EDIT.defn.questions[i + 1]];
+      renderQuestionEditors();
+    });
+    card.querySelector('.qe-dup').addEventListener('click', () => {
+      const copy = JSON.parse(JSON.stringify(q));
+      let maxN = 0;
+      EDIT.defn.questions.forEach(x => { const mm = /^q(\d+)$/.exec(x.id); if (mm) maxN = Math.max(maxN, +mm[1]); });
+      copy.id = 'q' + (maxN + 1);
+      if (copy.options) copy.options = copy.options.map(o => ({ ...o }));
+      EDIT.defn.questions.splice(i + 1, 0, copy);
+      renderQuestionEditors();
+    });
+    card.querySelector('.qe-del').addEventListener('click', () => {
+      if (!confirm('Удалить вопрос из черновика? (на опубликованные версии не влияет)')) return;
+      EDIT.defn.questions.splice(i, 1);
+      renderQuestionEditors();
+    });
+    wireTypeEditor(card, q, i);
+  });
+}
+
+function renderTypeEditor(q) {
+  if (q.type === 'single' || q.type === 'multi' || q.type === 'rank') {
+    return `
+    <p class="chip-hint" style="margin:2px 0 8px">Варианты ответа (${q.type === 'multi'
+      ? 'можно выбрать несколько' : q.type === 'rank' ? 'респондент расставит по местам' : 'выбирается один'}):</p>
+    <div class="opt-area">
+      ${(q.options || []).map((o, oi) => `
+        <div class="opt-edit">
+          <span class="muted small" style="min-width:36px">${esc(o.code)}</span>
+          <input type="text" data-oi="${oi}" value="${esc(o.text)}" class="oe-text">
+          <button class="rk-btn oe-del" data-oi="${oi}" title="Удалить вариант">✕</button>
+        </div>`).join('')}
+    </div>
+    <button class="btn btn-ghost btn-sm oe-add">+ Вариант</button>`;
+  }
+  if (q.type === 'scale') {
+    return `
+    <label class="field"><span>Шкала</span>
+      <select class="se-preset">${SCALE_PRESETS.map(([k, v]) =>
+        `<option value="${k}" ${scalePresetOf(q.scale) === k ? 'selected' : ''}>${v}</option>`).join('')}
+      </select></label>
+    <div class="se-custom" style="display:${scalePresetOf(q.scale) === 'custom' ? '' : 'none'}">
+      <div class="grid-2">
+        <label class="field"><span>Минимум</span><input type="number" class="se-min" value="${(q.scale || {}).min ?? 1}"></label>
+        <label class="field"><span>Максимум</span><input type="number" class="se-max" value="${(q.scale || {}).max ?? 5}"></label>
+      </div>
+      <label class="field"><span>Подписи значений (по строке «N=текст», необязательно)</span>
+        <textarea class="se-labels" style="min-height:70px">${esc(scaleLabelsText(q.scale))}</textarea></label>
+    </div>`;
+  }
+  if (q.type === 'matrix') {
+    return `
+    <label class="field"><span>Утверждения (строки матрицы) — по одному в строке</span>
+      <textarea class="me-rows" style="min-height:90px">${esc((q.rows || []).map(r => r.text).join('\n'))}</textarea></label>
+    <label class="field"><span>Шкала для оценки утверждений</span>
+      <select class="se-preset">${SCALE_PRESETS.map(([k, v]) =>
+        `<option value="${k}" ${scalePresetOf(q.scale) === k ? 'selected' : ''}>${v}</option>`).join('')}
+      </select></label>
+    <div class="se-custom" style="display:${scalePresetOf(q.scale) === 'custom' ? '' : 'none'}">
+      <div class="grid-2">
+        <label class="field"><span>Минимум</span><input type="number" class="se-min" value="${(q.scale || {}).min ?? 1}"></label>
+        <label class="field"><span>Максимум</span><input type="number" class="se-max" value="${(q.scale || {}).max ?? 5}"></label>
+      </div>
+      <label class="field"><span>Подписи значений (по строке «N=текст»)</span>
+        <textarea class="se-labels" style="min-height:70px">${esc(scaleLabelsText(q.scale))}</textarea></label>
+    </div>`;
+  }
+  if (q.type === 'numeric') {
+    return `
+    <div class="grid-3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px">
+      <label class="field"><span>Минимум</span>
+        <input type="number" class="ne-min" value="${(q.numeric || {}).min ?? ''}"></label>
+      <label class="field"><span>Максимум</span>
+        <input type="number" class="ne-max" value="${(q.numeric || {}).max ?? ''}"></label>
+      <label class="field"><span>Единица измерения</span>
+        <input type="text" class="ne-unit" value="${esc((q.numeric || {}).unit || '')}" placeholder="лет / баллов"></label>
+    </div>`;
+  }
+  return '<p class="chip-hint">Дополнительные настройки не требуются.</p>';
+}
+
+function scaleLabelsText(scale) {
+  if (!scale || !scale.labels) return '';
+  return Object.entries(scale.labels).map(([v, t]) => `${v}=${t}`).join('\n');
+}
+
+function parseScaleLabels(text) {
+  const out = {};
+  String(text || '').split('\n').forEach(line => {
+    const m = /^\s*(\d+)\s*=\s*(.+)$/.exec(line);
+    if (m) out[m[1]] = m[2].trim();
+  });
+  return out;
+}
+
+function wireTypeEditor(card, q, i) {
+  if (['single', 'multi', 'rank'].includes(q.type)) {
+    card.querySelectorAll('.oe-text').forEach(inp =>
+      inp.addEventListener('input', () => { q.options[+inp.dataset.oi].text = inp.value; }));
+    card.querySelectorAll('.oe-del').forEach(btn =>
+      btn.addEventListener('click', () => {
+        if (q.options.length <= 2) { toast('Нужно не менее двух вариантов', 'err'); return; }
+        q.options.splice(+btn.dataset.oi, 1);
+        q.options.forEach((o, k) => o.code = 'o' + (k + 1));
+        renderQuestionEditors();
+      }));
+    const add = card.querySelector('.oe-add');
+    if (add) add.addEventListener('click', () => {
+      if (q.options.length >= 40) return;
+      q.options.push({ code: 'o' + (q.options.length + 1), text: '' });
+      renderQuestionEditors();
+    });
+  }
+  if (q.type === 'scale' || q.type === 'matrix') {
+    const preset = card.querySelector('.se-preset');
+    const customBox = card.querySelector('.se-custom');
+    preset.addEventListener('change', () => {
+      const v = preset.value;
+      if (v === 'custom') { customBox.style.display = ''; q.scale = { min: 1, max: 5, labels: {} }; return; }
+      customBox.style.display = 'none';
+      if (v === 'likert5') q.scale = JSON.parse(JSON.stringify(LIKERT5));
+      if (v === 'scale5') q.scale = { min: 1, max: 5, labels: {} };
+      if (v === 'scale7') q.scale = { min: 1, max: 7, labels: {} };
+      if (v === 'scale10') q.scale = { min: 1, max: 10, labels: {} };
+    });
+    const smin = card.querySelector('.se-min'), smax = card.querySelector('.se-max'),
+      slab = card.querySelector('.se-labels');
+    if (smin) smin.addEventListener('input', () => { q.scale = q.scale || {}; q.scale.min = +smin.value || 1; });
+    if (smax) smax.addEventListener('input', () => { q.scale = q.scale || {}; q.scale.max = +smax.value || 5; });
+    if (slab) slab.addEventListener('input', () => { q.scale = q.scale || {}; q.scale.labels = parseScaleLabels(slab.value); });
+    if (q.type === 'matrix') {
+      const rowsTA = card.querySelector('.me-rows');
+      rowsTA.addEventListener('change', () => {
+        const lines = rowsTA.value.split('\n').map(s => s.trim()).filter(Boolean);
+        q.rows = lines.map((text, k) => ({
+          code: (q.rows && q.rows[k] && q.rows[k].code) || ('r' + (k + 1)), text
+        }));
+      });
+    }
+  }
+  if (q.type === 'numeric') {
+    const nmin = card.querySelector('.ne-min'), nmax = card.querySelector('.ne-max'),
+      nunit = card.querySelector('.ne-unit');
+    nmin.addEventListener('input', () => { q.numeric = q.numeric || {}; q.numeric.min = nmin.value === '' ? null : +nmin.value; });
+    nmax.addEventListener('input', () => { q.numeric = q.numeric || {}; q.numeric.max = nmax.value === '' ? null : +nmax.value; });
+    nunit.addEventListener('input', () => { q.numeric = q.numeric || {}; q.numeric.unit = nunit.value; });
+  }
+}
+
+async function saveDefinition(okMsg) {
+  try {
+    await api('PUT', '/api/admin/surveys/' + EDIT.id + '/definition',
+      { definition: EDIT.defn });
+    document.getElementById('q-msg').innerHTML =
+      `<div class="alert alert-ok">${esc(okMsg)} — ${EDIT.defn.questions.length} вопрос(ов).</div>`;
+    toast(okMsg, 'ok');
+  } catch (err) {
+    const msgEl = document.getElementById('q-msg');
+    if (err.detail && err.detail.errors) {
+      msgEl.innerHTML = `<div class="alert alert-err"><b>${esc(err.detail.message || 'Ошибки структуры анкеты')}:</b>
+        <ul style="margin:6px 0 0 18px">${err.detail.errors.map(e => `<li>${esc(e)}</li>`).join('')}</ul></div>`;
+    } else {
+      msgEl.innerHTML = `<div class="alert alert-err">${esc(detailMsg(err))}</div>`;
+    }
+  }
+}
+
+function publishConfirm() {
+  const n = EDIT.defn.questions.length;
+  if (!n) { toast('Сначала добавьте вопросы и сохраните черновик', 'err'); return; }
+  const warn = EDIT.responses > 0
+    ? `<div class="alert alert-warn">По этой анкете уже собрано <b>${EDIT.responses}</b> ответ(ов).
+       Будет создана <b>новая версия</b>: собранные данные не изменятся и останутся
+       привязаны к прежней версии, а результаты разных версий не смешиваются.</div>` : '';
+  openModal(`<h3>Опубликовать новую версию анкеты?</h3>
+    <p>Версия будет включать ${n} вопрос(ов) из текущего черновика.</p>
+    ${warn}
+    <div class="btn-row"><button class="btn btn-ghost" id="m-no">Отмена</button>
+    <span class="spacer"></span><button class="btn btn-primary" id="m-yes">Опубликовать</button></div>`)
+    .querySelector('#m-no').addEventListener('click', closeModal);
+  document.getElementById('m-yes').addEventListener('click', async () => {
+    try {
+      await saveDefinitionSilent();
+      const r = await api('POST', `/api/admin/surveys/${EDIT.id}/publish`);
+      closeModal();
+      toast('Опубликована версия ' + r.version, 'ok');
+      route();
+    } catch (err) { closeModal(); toast(detailMsg(err), 'err'); }
+  });
+}
+
+async function saveDefinitionSilent() {
+  await api('PUT', '/api/admin/surveys/' + EDIT.id + '/definition', { definition: EDIT.defn });
+}
+
+/* Предпросмотр анкеты (данные не отправляются) */
+function openPreview() {
+  const defn = EDIT.defn;
+  if (!defn.questions.length) { toast('Добавьте вопросы', 'err'); return; }
+  const saved = S;
+  S = {
+    data: { survey: { code: 'PREVIEW', title: EDIT.meta.title },
+            definition: defn, submit_token: '' },
+    answers: {}, page: 0, preview: true, mode: 'onepage'
+  };
+  openModal(`
+    <h3>Предпросмотр анкеты</h3>
+    <p class="muted small">Так анкета выглядит для респондента. Ответы не отправляются
+    и не сохраняются.</p>
+    <div style="max-height:60vh;overflow:auto;padding:2px">
+      <div class="q-block" style="margin:10px 0">${String(defn.welcome || '').split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join('')}</div>
+      ${defn.questions.map((q, i) => qBlock(q, i)).join('')}
+    </div>
+    <div class="btn-row" style="justify-content:center">
+      <button class="btn btn-ghost" id="m-close">Закрыть предпросмотр</button>
+    </div>`);
+  document.getElementById('m-close').addEventListener('click', () => { closeModal(); S = saved; });
+  defn.questions.forEach(q => wireQuestion(q));
+}
+
+/* ------------------- B5. Группы ------------------- */
+
+async function adminGroups() {
+  const r = await api('GET', '/api/admin/groups');
+  const rows = (r.groups || []).map(g => `
+    <tr>
+      <td><span class="tag tag-active">${esc(g.code)}</span></td>
+      <td>${esc(g.name)}</td>
+      <td class="nowrap">
+        <button class="btn btn-ghost btn-sm gr-ren" data-id="${g.id}" data-name="${esc(g.name)}">Переименовать</button>
+        <button class="btn btn-danger btn-sm gr-del" data-id="${g.id}" data-code="${esc(g.code)}">Удалить</button>
+      </td>
+    </tr>`).join('');
+  adminShell('groups', `
+    <div class="card"><h2>Группы респондентов</h2>
+      <p class="muted small">Группы задаются кодами, которые исследователь выдаёт
+      участникам вместе с доступом. Респондент вводит код группы перед началом
+      анкетирования (если анкета запрашивает код). Принадлежность определяется только
+      по введённому коду — технические данные браузера для этого не используются.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Код</th><th>Название</th><th>Действия</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="3">Групп нет</td></tr>'}</tbody>
+      </table></div>
+    </div>
+    <div class="card"><h3>Новая группа</h3>
+      <div class="grid-2">
+        <label class="field"><span>Код (например, EKS, KTR, KURS1)</span>
+          <input type="text" id="ng-code" placeholder="EKS"></label>
+        <label class="field"><span>Название</span>
+          <input type="text" id="ng-name" placeholder="Экспериментальная группа"></label>
+      </div>
+      <button class="btn btn-primary" id="ng-add">Создать группу</button>
+    </div>`);
+  document.getElementById('ng-add').addEventListener('click', async () => {
+    try {
+      await api('POST', '/api/admin/groups', {
+        code: document.getElementById('ng-code').value,
+        name: document.getElementById('ng-name').value
+      });
+      toast('Группа создана', 'ok'); route();
+    } catch (err) { toast(detailMsg(err), 'err'); }
+  });
+  document.querySelectorAll('.gr-del').forEach(b => b.addEventListener('click', async () => {
+    if (!confirm(`Удалить группу ${b.dataset.code}?`)) return;
+    try { await api('DELETE', '/api/admin/groups/' + b.dataset.id); toast('Группа удалена', 'ok'); route(); }
+    catch (err) { toast(detailMsg(err), 'err'); }
+  }));
+  document.querySelectorAll('.gr-ren').forEach(b => b.addEventListener('click', () => {
+    const m = openModal(`<h3>Переименовать группу</h3>
+      <label class="field"><span>Новое название</span>
+      <input type="text" id="gr-name" value="${esc(b.dataset.name)}"></label>
+      <div class="btn-row"><button class="btn btn-ghost" id="m-no">Отмена</button>
+      <span class="spacer"></span><button class="btn btn-primary" id="m-yes">Сохранить</button></div>`);
+    m.querySelector('#m-no').addEventListener('click', closeModal);
+    m.querySelector('#m-yes').addEventListener('click', async () => {
+      await api('PUT', '/api/admin/groups/' + b.dataset.id,
+        { name: document.getElementById('gr-name').value });
+      closeModal(); toast('Название обновлено', 'ok'); route();
+    });
+  }));
+}
+
+/* ------------------- РАЗДЕЛ 5: экспорт ------------------- */
+
+function exportAndDownload(fmt) {
+  const s = getSurveyById(adminSel.surveyId);
+  if (!s) { toast('Выберите анкету', 'err'); return; }
+  const ver = adminSel.versionId
+    ? s.versions.find(v => v.id === adminSel.versionId)
+    : latestVersion(s);
+  if (!ver) { toast('У анкеты нет опубликованных версий', 'err'); return; }
+  const responses = s.responses
+    .filter(r => r.versionId === ver.id && (adminSel.includeTest || !r.isTest));
+  if (!responses.length) { toast('В выборе нет ответов для экспорта', 'err'); return; }
+  const questions = ver.snapshot.questions;
+  const items = responses.map(r => ({ groupId: r.groupId, answers: r.answers }));
+  const date = nowStr().slice(0, 10).replace(/-/g, '');
+  const base = `survey_${s.code}_v${ver.version}_${date}`;
+  dbAudit(session() ? session().username : '—', 'Экспорт данных',
+    `${base}.${fmt} (${responses.length} анкет)`);
+  saveDB();
+  if (fmt === 'csv') {
+    downloadBlob(base + '.csv', 'text/csv;charset=utf-8',
+      buildCsv(s, ver.version, questions, responses, DB.groups));
+  } else if (fmt === 'xlsx') {
+    downloadBlob(base + '.xlsx',
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+      buildXlsxExport(s, ver.version, questions, responses, items, DB.groups));
+  } else if (fmt === 'docx') {
+    const ov = computeOverview(responses);
+    downloadBlob(base + '.docx',
+      'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      buildDocxReport(s, ver.version, questions, items, DB.groups, ov));
+  }
+  toast(`Файл сформирован: ${base}.${fmt}`, 'ok');
+}
+
+async function adminExport() {
+  await ensureAdminSelection();
+  adminShell('export', `
+    <div class="card"><h2>Экспорт данных · ${esc(adminSel.survey.code || '')}</h2>
+      ${filterBarHtml()}
+      <p class="muted small">Выгрузка выполняется по конкретной версии анкеты —
+      данные разных версий и анкет не смешиваются. Файлы формируются прямо
+      в браузере и сохраняются в папку загрузок.</p>
+    </div>
+    <div class="card"><h3>Первичные данные и сводные таблицы</h3>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="ex-xlsx">Excel (данные + кодировка + сводные)</button>
+        <button class="btn btn-primary" id="ex-csv">CSV (все ответы)</button>
+        <button class="btn btn-ghost" id="ex-docx">Отчёт DOCX (результаты по вопросам)</button>
+      </div>
+      <p class="muted small">
+        <b>CSV</b> — по одной строке на анкету: коды и тексты вариантов, 1/0 для
+        множественных ответов, места ранжирования, значения шкал; открывается в Excel,
+        SPSS, R, Python. <b>XLSX</b> — три листа: «Данные», «Кодировка» (расшифровка
+        кодов вопросов и вариантов) и «Сводные таблицы» (частоты и проценты по каждому
+        вопросу). <b>DOCX</b> — готовый отчёт с таблицами результатов, удобен для
+        приложений к диссертации. Диаграммы в PNG скачиваются в разделе
+        «Результаты по вопросам».</p>
+    </div>
+    <div class="card"><h3>Резервная копия и восстановление</h3>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="ex-backup">Скачать копию базы (JSON)</button>
+      </div>
+      <p class="muted small">Копия содержит все ответы, версии анкет, группы, настройки
+      и журнал операций этого браузера — её можно перенести на другой компьютер
+      и восстановить ниже.</p>
+      <label class="field" style="max-width:520px"><span>Восстановить из файла копии (JSON)</span>
+        <input type="file" id="ex-restore" accept=".json,application/json">
+      </label>
+    </div>`);
+  wireFilterBar();
+  document.getElementById('ex-xlsx').addEventListener('click', () => exportAndDownload('xlsx'));
+  document.getElementById('ex-csv').addEventListener('click', () => exportAndDownload('csv'));
+  document.getElementById('ex-docx').addEventListener('click', () => exportAndDownload('docx'));
+  document.getElementById('ex-backup').addEventListener('click', doBackup);
+  document.getElementById('ex-restore').addEventListener('change', e => {
+    if (e.target.files && e.target.files[0]) doRestore(e.target.files[0]);
+    e.target.value = '';
+  });
+}
+
+/* ------------------- настройки ------------------- */
+
+async function adminSettings() {
+  const r = await api('GET', '/api/admin/settings');
+  const st = r.settings;
+  adminShell('settings', `
+    <div class="card"><h2>Настройки сайта</h2>
+      <label class="field"><span>Название платформы (шапка и главная страница)</span>
+        <input type="text" id="st-title" value="${esc(st.site_title)}"></label>
+      <label class="field"><span>Описание цели анкетирования (главная страница)</span>
+        <textarea id="st-goal">${esc(st.site_goal)}</textarea></label>
+      <label class="field"><span>Информация о добровольности участия</span>
+        <textarea id="st-vol">${esc(st.site_voluntary)}</textarea></label>
+      <label class="field"><span>Информация о конфиденциальности</span>
+        <textarea id="st-conf">${esc(st.site_confidentiality)}</textarea></label>
+      <button class="btn btn-primary" id="st-save">Сохранить настройки</button>
+    </div>
+    <div class="card"><h3>Пароль администратора</h3>
+      <p class="muted small">Пароль хранится в виде хеша SHA-256. Смена фиксируется
+      в журнале операций.</p>
+      <div class="grid-2">
+        <label class="field"><span>Текущий пароль</span>
+          <input type="password" id="ap-old"></label>
+        <label class="field"><span>Новый пароль (не менее 8 символов)</span>
+          <input type="password" id="ap-new"></label>
+      </div>
+      <button class="btn btn-primary" id="ap-save">Сменить пароль</button>
+    </div>
+    <div class="card"><h3>Общий пароль респондентов</h3>
+      <p class="muted small">Текущий логин: <b>${esc(r.respondent_username)}</b>.
+      После смены пароля сообщите новый участникам исследования. Пароль хранится
+      только в виде хеша и не даёт административных прав.</p>
+      <label class="field"><span>Новый пароль респондентов (не менее 8 символов)</span>
+        <input type="password" id="rp-new"></label>
+      <button class="btn btn-primary" id="rp-save">Сменить пароль респондентов</button>
+    </div>
+    <div class="card"><h3>Сброс к первичным данным</h3>
+      <p class="muted small">Полностью очищает данные этого браузера и создаёт
+      начальное наполнение заново (демо-анкета и тестовые ответы). Сохраните
+      резервную копию, если данные нужны.</p>
+      <button class="btn btn-danger" id="reset-all">Сбросить все данные</button>
+    </div>`);
+  document.getElementById('st-save').addEventListener('click', async () => {
+    try {
+      await api('PUT', '/api/admin/settings', {
+        site_title: document.getElementById('st-title').value,
+        site_goal: document.getElementById('st-goal').value,
+        site_voluntary: document.getElementById('st-vol').value,
+        site_confidentiality: document.getElementById('st-conf').value
+      });
+      toast('Настройки сохранены', 'ok');
+    } catch (err) { toast(detailMsg(err), 'err'); }
+  });
+  document.getElementById('ap-save').addEventListener('click', async () => {
+    try {
+      await api('POST', '/api/admin/password', {
+        current: document.getElementById('ap-old').value,
+        new: document.getElementById('ap-new').value
+      });
+      me.mustChange = false;
+      toast('Пароль администратора изменён', 'ok');
+    } catch (err) { toast(detailMsg(err), 'err'); }
+  });
+  document.getElementById('rp-save').addEventListener('click', async () => {
+    try {
+      await api('POST', '/api/admin/respondent-password',
+        { new: document.getElementById('rp-new').value });
+      toast('Пароль респондентов изменён', 'ok');
+    } catch (err) { toast(detailMsg(err), 'err'); }
+  });
+  document.getElementById('reset-all').addEventListener('click', () => {
+    openModal(`<h3>Сбросить все данные?</h3>
+      <p class="muted">Все анкеты и ответы в этом браузере будут удалены и созданы
+      заново демо-данные. Действие необратимо.</p>
+      <div class="btn-row"><button class="btn btn-ghost" id="m-no">Отмена</button>
+      <span class="spacer"></span><button class="btn btn-danger" id="m-yes">Сбросить</button></div>`)
+      .querySelector('#m-no').addEventListener('click', closeModal);
+    document.getElementById('m-yes').addEventListener('click', () => {
+      localStorage.removeItem(DB_KEY);
+      DB = seedDB();
+      saveDB();
+      closeModal();
+      adminSel.surveyList = null;
+      toast('Данные сброшены', 'ok');
+      route();
+    });
+  });
+}
+
+/* ------------------- журнал операций ------------------- */
+
+async function adminAudit() {
+  const r = await api('GET', '/api/admin/audit?limit=300');
+  const rows = (r.entries || []).map(e => `
+    <tr><td class="nowrap">${fmtDT(e.created_at)}</td><td>${esc(e.actor)}</td>
+      <td>${esc(e.action)}</td><td class="small muted">${esc(e.details || '')}</td></tr>`).join('');
+  adminShell('audit', `
+    <div class="card"><h2>Журнал операций</h2>
+      <p class="muted small">Фиксируются входы, публикации версий, изменения настроек,
+      экспорты данных, резервные копии и операции с ответами.</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Дата и время</th><th>Пользователь</th><th>Операция</th><th>Детали</th></tr></thead>
+        <tbody>${rows || '<tr><td colspan="4">Записей нет</td></tr>'}</tbody>
+      </table></div>
+    </div>`);
+}
+
+/* ------------------- принудительная смена пароля администратора ------------------- */
+
+function adminPassword() {
+  adminShell('password', `
+    <div class="card"><h2>Смена пароля администратора</h2>
+      <div class="alert alert-warn">Доступ к панели исследования откроется после
+      смены первоначального пароля. Придумайте новый пароль длиной не менее 8 символов.</div>
+      <label class="field"><span>Текущий пароль (admin2027)</span>
+        <input type="password" id="cp-old"></label>
+      <label class="field"><span>Новый пароль</span>
+        <input type="password" id="cp-new"></label>
+      <label class="field"><span>Повторите новый пароль</span>
+        <input type="password" id="cp-new2"></label>
+      <button class="btn btn-primary" id="cp-save">Сохранить и продолжить</button>
+    </div>`);
+  document.getElementById('cp-save').addEventListener('click', async () => {
+    const n1 = document.getElementById('cp-new').value, n2 = document.getElementById('cp-new2').value;
+    if (n1 !== n2) { toast('Пароли не совпадают', 'err'); return; }
+    try {
+      await api('POST', '/api/admin/password', {
+        current: document.getElementById('cp-old').value, new: n1
+      });
+      me.mustChange = false;
+      toast('Пароль изменён', 'ok');
+      location.hash = '#/admin/dashboard'; route();
+    } catch (err) { toast(detailMsg(err), 'err'); }
+  });
+}
+
+/* ------------------- запуск ------------------- */
+
+(async function init() {
+  loadDB();                     // база создаётся при первом открытии
+  try {
+    const r = await api('GET', '/api/me');
+    me = { role: r.role, username: r.username || '', mustChange: !!r.must_change };
+  } catch (e) { me = { role: null, username: '', mustChange: false }; }
+  if (!location.hash) location.hash = '#/';
+  route();
+})();
+
+
+
+
+
+
+
+
+
+
+</script>
+</body>
+</html>
